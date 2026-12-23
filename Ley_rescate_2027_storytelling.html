@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Storytelling Interactivo: Ley de Rescate Económico 2027</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --card: #172033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(8px);
+    }
+    .brand { font-weight: 700; font-size: 0.98rem; letter-spacing: 0.2px; }
+    .brand span { color: var(--accent); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover:not(:disabled) { border-color: var(--accent); background: #1e293b; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: #0284c7; border-color: #38bdf8; font-weight: 600; }
+    .progress-wrap { height: 4px; background: rgba(148, 163, 184, 0.15); width: 100%; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.25s ease; }
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .slide {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .act {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1, h2 { margin: 0 0 10px; line-height: 1.2; }
+    h1 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
+    h2 { font-size: clamp(1.35rem, 2.5vw, 1.9rem); }
+    .lead { color: var(--muted); font-size: 1.04rem; line-height: 1.55; margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .kpi { font-size: 1.65rem; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    .kpi.warn { color: var(--warn); }
+    .kpi.ok { color: var(--accent-2); }
+    .card-title { font-weight: 700; margin-bottom: 6px; font-size: 1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.48; }
+    ul.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    ul.checklist li {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+    .speaker-box {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: none;
+    }
+    .speaker-box.visible { display: block; }
+    .speaker-label { font-size: 0.78rem; font-weight: 700; color: var(--warn); text-transform: uppercase; margin-bottom: 6px; }
+    .speaker-text { margin: 0; color: #fef3c7; line-height: 1.55; font-size: 0.96rem; }
+    .notice {
+      font-size: 0.84rem;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 14px;
+      margin-top: 20px;
+    }
+    .counter { font-size: 0.88rem; color: var(--muted); min-width: 72px; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Ley de Rescate Económico <span>2027</span> · Storytelling</div>
+    <div class="controls">
+      <button id="toggleScript">Guion del orador</button>
+      <button id="prevBtn" disabled>← Anterior</button>
+      <span class="counter" id="counter">1 / 6</span>
+      <button id="nextBtn" class="primary">Siguiente →</button>
+    </div>
+  </header>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <main>
+    <section class="slide" id="slideContainer"></section>
+    <aside class="speaker-box" id="speakerBox">
+      <div class="speaker-label">Guion sugerido para el orador</div>
+      <p class="speaker-text" id="speakerText"></p>
+    </aside>
+  </main>
+
+  <script>
+    const slides = [
+      {
+        act: "Acto 1 · El Gancho",
+        title: "2027: El año en que los contadores nos convertimos en estrategas de rescate",
+        lead: "La Ley de Rescate Económico (PL 477 de 2026) marca el tránsito de una contabilidad operativa hacia la planeación fiscal, de caja y de cumplimiento.",
+        cards: [
+          { kpi: "1 de enero", cls: "", title: "Entrada en vigor proyectada", desc: "Cambios en renta, IVA y reglas laborales/fiscales sujetas a sanción presidencial." },
+          { kpi: "~1 pt PIB", cls: "warn", title: "Brecha fiscal estimada (ANIF)", desc: "Ajuste menor al proyectado inicialmente hacia 2030, con mayor vigilancia." },
+          { kpi: "5 frentes", cls: "ok", title: "Impacto transversal", desc: "Renta, personas naturales, nómina/contratistas, IVA y alivios DIAN." }
+        ],
+        script: "Colegas, durante años ajustamos tarifas en el software después de que la norma salía. En 2027 el reto es anticipar liquidez, retenciones y trazabilidad antes del cierre."
+      },
+      {
+        act: "Acto 2 · Impuesto de Renta",
+        title: "Renta corporativa: tensión entre tarifa, descuentos e incentivos",
+        lead: "El cálculo de la provisión de renta exigirá revisar umbrales, descuentos permitidos y proyectos elegibles.",
+        cards: [
+          { kpi: "35% → 40%", cls: "warn", title: "Tramo corporativo alto", desc: "Escenario discutido en el texto conciliado para rentas líquidas desde ~$2.116M (2027–2028)." },
+          { kpi: "50% ICA/GMF", cls: "ok", title: "Descuento tributario", desc: "Revisar exclusiones sectoriales y conciliación contable-fiscal." },
+          { kpi: "20% RUGE", cls: "", title: "Incentivo de inversión", desc: "Tarifa reducida condicionada a inversión y empleo en el horizonte previsto." }
+        ],
+        script: "No proyecten la tasa efectiva con una fórmula vieja: crucen el umbral de renta líquida, el fin del impuesto al patrimonio y el efecto real de ICA y GMF."
+      },
+      {
+        act: "Acto 2 · Personas Naturales",
+        title: "Retención en la fuente, límites y dividendos",
+        lead: "Mayor rigor en certificaciones, depuración de rentas exentas y cédula de dividendos.",
+        cards: [
+          { kpi: "9%", cls: "", title: "Nuevo tramo marginal", desc: "Ajustar tablas y proyecciones de retención salarial desde inicio de año." },
+          { kpi: "0% / 10%", cls: "warn", title: "Esquema de dividendos", desc: "Revisar topes (~$16,7M) y eliminación de descuentos anteriores." },
+          { kpi: "Topes", cls: "", title: "Deducciones y exentas", desc: "Validar soportes de dependientes, medicina prepagada y aportes." }
+        ],
+        script: "En nómina ejecutiva y socios, un error en la depuración genera diferencias de retención que luego afectan el flujo o la relación laboral."
+      },
+      {
+        act: "Acto 2 · Nómina y Contratistas",
+        title: "El mayor cambio operativo para tesorería y cuentas por pagar",
+        lead: "La coordinación entre contabilidad, RR. HH. y compras será decisiva en el primer semestre.",
+        cards: [
+          { kpi: "3 SMMLV", cls: "", title: "Referencia de exoneración", desc: "Verificar reglas sobre excesos y aportes parafiscales/salud." },
+          { kpi: "Abril 2027", cls: "warn", title: "Retención a contratistas", desc: "Preparar flujos para práctica y giro de aportes de seguridad social." },
+          { kpi: "Trazabilidad", cls: "ok", title: "Controles en ERP", desc: "Cruces entre órdenes de servicio, PILA y causación contable." }
+        ],
+        script: "Abril llega rápido: si cuentas por pagar no tiene parametrizados los terceros y retenciones desde enero, el cuello de botella será inevitable."
+      },
+      {
+        act: "Acto 2 · IVA y Alivios DIAN",
+        title: "Consumo gravado al 19% y ventana de normalización",
+        lead: "Actualizar catálogos de facturación y evaluar saneamiento de contingencias antes de mitad de año.",
+        cards: [
+          { kpi: "19%", cls: "warn", title: "Reclasificaciones de IVA", desc: "Tecnología, licores, importaciones de bajo valor y consumos específicos." },
+          { kpi: "95% dto.", cls: "ok", title: "Sanciones e intereses", desc: "Evaluar conveniencia de ponerse al día hasta el 30 de junio de 2027." },
+          { kpi: "Activos", cls: "", title: "Revisión de omisiones", desc: "Incluir evaluación documental de saldos externos y criptoactivos." }
+        ],
+        script: "El alivio en sanciones es una ventana táctica, no un cheque en blanco: requiere diagnóstico previo de prescripción, firmeza y caja disponible."
+      },
+      {
+        act: "Acto 3–4 · Cierre",
+        title: "Checklist inmediato para contadores y administradores financieros",
+        lead: "Quien parametrice en enero protegerá la liquidez y el cumplimiento durante todo 2027.",
+        items: [
+          "1. Confirmar el texto definitivo sancionado y su número de ley en el Diario Oficial antes de cerrar políticas internas.",
+          "2. Actualizar códigos de impuestos, cuentas puente y reglas de retención en el ERP/software contable.",
+          "3. Simular tres escenarios de flujo de caja (base, estrés por recaudo y ahorro por alivios/descuentos).",
+          "4. Realizar comité conjunto Finanzas–Legal–RR. HH. para contratos de prestación de servicios antes de abril."
+        ],
+        script: "En 2027 el Estado busca rescatar las finanzas públicas; nuestro oficio es rescatar la claridad, la caja y la defensa técnica de las organizaciones."
+      }
+    ];
+
+    let idx = 0;
+    let showScript = false;
+
+    const slideContainer = document.getElementById("slideContainer");
+    const speakerBox = document.getElementById("speakerBox");
+    const speakerText = document.getElementById("speakerText");
+    const counter = document.getElementById("counter");
+    const progressBar = document.getElementById("progressBar");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const toggleScript = document.getElementById("toggleScript");
+
+    function render() {
+      const s = slides[idx];
+      const cardsHtml = s.cards
+        ? `<div class="grid">${s.cards.map(c => `
+            <article class="card">
+              <div class="kpi ${c.cls}">${c.kpi}</div>
+              <div class="card-title">${c.title}</div>
+              <p>${c.desc}</p>
+            </article>`).join("")}</div>`
+        : "";
+      const itemsHtml = s.items
+        ? `<ul class="checklist">${s.items.map(t => `<li><span>✓</span><span>${t}</span></li>`).join("")}</ul>`
+        : "";
+
+      slideContainer.innerHTML = `
+        <div class="act">${s.act}</div>
+        <h2>${s.title}</h2>
+        <p class="lead">${s.lead}</p>
+        ${cardsHtml}
+        ${itemsHtml}
+        <div class="notice">Nota de presentación: verifica siempre el texto final sancionado y publicado en el Diario Oficial antes de aplicar cambios definitivos.</div>
+      `;
+
+      speakerText.textContent = s.script;
+      speakerBox.classList.toggle("visible", showScript);
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+      progressBar.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === slides.length - 1;
+    }
+
+    prevBtn.addEventListener("click", () => { if (idx > 0) { idx--; render(); } });
+    nextBtn.addEventListener("click", () => { if (idx < slides.length - 1) { idx++; render(); } });
+    toggleScript.addEventListener("click", () => { showScript = !showScript; render(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" && idx < slides.length - 1) { idx++; render(); }
+      if (e.key === "ArrowLeft" && idx > 0) { idx--; render(); }
+    });
+
+    render();
+  </script>
+</body>
+</html>
