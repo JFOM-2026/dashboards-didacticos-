@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación Completa: Ley de Rescate Económico 2027 (Colombia)</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --panel: #0f172a;
+      --card: #162238;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #fb7185;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 85% 0%, #1e3a8a 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding: 14px 24px; border-bottom: 1px solid var(--border);
+      background: rgba(7, 13, 26, 0.9); backdrop-filter: blur(8px);
+    }
+    .brand { font-weight: 800; font-size: 0.98rem; letter-spacing: 0.2px; }
+    .brand span { color: var(--accent); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 13px; font-size: 0.88rem; cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover:not(:disabled) { border-color: var(--accent); background: #1e293b; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: #0284c7; border-color: #38bdf8; font-weight: 600; }
+    .progress-wrap { height: 4px; background: rgba(148, 163, 184, 0.16); width: 100%; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.25s ease; }
+    main {
+      flex: 1; width: 100%; max-width: 1140px; margin: 0 auto;
+      padding: 26px 22px 42px; display: flex; flex-direction: column; gap: 18px;
+    }
+    .slide {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+      padding: 32px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+    .pill {
+      display: inline-block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.8px; color: var(--accent); background: rgba(56, 189, 248, 0.14);
+      padding: 5px 11px; border-radius: 999px; margin-bottom: 12px;
+    }
+    h1, h2 { margin: 0 0 10px; line-height: 1.2; }
+    h2 { font-size: clamp(1.35rem, 2.5vw, 1.95rem); }
+    .lead { margin: 0 0 22px; color: var(--muted); font-size: 1.02rem; line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .kpi { font-size: 1.48rem; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    .kpi.warn { color: var(--warn); }
+    .kpi.ok { color: var(--accent2); }
+    .kpi.danger { color: var(--danger); }
+    .card-title { font-weight: 700; margin-bottom: 6px; font-size: 1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.91rem; line-height: 1.48; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { color: var(--accent); font-size: 0.82rem; text-transform: uppercase; }
+    .calc-box {
+      margin-top: 18px; background: #0b1324; border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px; padding: 18px; display: grid; gap: 12px;
+    }
+    .calc-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+    label { display: flex; flex-direction: column; gap: 5px; font-size: 0.84rem; color: var(--muted); }
+    input {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 11px; font-size: 0.92rem; min-width: 190px;
+    }
+    .calc-out { font-size: 0.95rem; color: #e2e8f0; line-height: 1.5; }
+    ul.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    ul.checklist li {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; display: flex; gap: 10px; align-items: flex-start;
+      line-height: 1.45; font-size: 0.95rem;
+    }
+    .speaker-box {
+      background: rgba(245, 158, 11, 0.09); border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 14px; padding: 18px 20px; display: none;
+    }
+    .speaker-box.visible { display: block; }
+    .speaker-label { font-size: 0.78rem; font-weight: 700; color: var(--warn); text-transform: uppercase; margin-bottom: 6px; }
+    .speaker-text { margin: 0; color: #fef3c7; line-height: 1.55; }
+    .notice {
+      margin-top: 20px; padding-top: 14px; border-top: 1px dashed var(--border);
+      font-size: 0.83rem; color: var(--muted);
+    }
+    .counter { min-width: 82px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Ley de Rescate Económico <span>2027</span> · Presentación Completa</div>
+    <div class="controls">
+      <button id="toggleScript">Guion del orador</button>
+      <button id="prevBtn" disabled>← Anterior</button>
+      <span class="counter" id="counter">1 / 11</span>
+      <button id="nextBtn" class="primary">Siguiente →</button>
+    </div>
+  </header>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <main>
+    <section class="slide" id="slideContainer"></section>
+    <aside class="speaker-box" id="speakerBox">
+      <div class="speaker-label">Guion sugerido para el orador</div>
+      <p class="speaker-text" id="speakerText"></p>
+    </aside>
+  </main>
+
+  <script>
+    const SMMLV_2027 = 1927746;
+
+    const slides = [
+      {
+        pill: "Acto 1 · El Gancho",
+        title: "2027: El año en que los contadores nos convertimos en estrategas de rescate",
+        lead: "El Proyecto de Ley 477 de 2026 (Ley de Rescate Económico), conciliado el 21 de diciembre de 2026 y pendiente de sanción presidencial, transforma la planeación fiscal, de nómina, consumo y flujo de caja en Colombia.",
+        cards: [
+          { kpi: "1 de enero", cls: "", title: "Inicio proyectado", desc: "Cambios en renta, IVA y reglas laborales/fiscales sujetos al texto sancionado en el Diario Oficial." },
+          { kpi: "~1 pt PIB", cls: "warn", title: "Brecha fiscal (ANIF)", desc: "El Congreso amplió el articulado; el ajuste proyectado quedó cerca de 1 punto del PIB por debajo hacia 2030." },
+          { kpi: "10% → 97%", cls: "ok", title: "Enfoque de recaudo", desc: "El Ministerio de Hacienda planteó la reforma para evitar recesión y pérdida de empleo." }
+        ],
+        script: "Colegas, hoy no venimos a memorizar tarifas nuevas: venimos a anticipar cómo la Ley de Rescate Económico impacta los estados financieros, la nómina y el flujo de caja de todos los sectores económicos desde el 1 de enero de 2027."
+      },
+      {
+        pill: "Acto 2A · Renta Corporativa",
+        title: "Cuándo se pasa del 35% al 40%, descuentos e impuesto al patrimonio",
+        lead: "La sobretasa de 5 puntos no opera sobre la utilidad contable, sino sobre la renta líquida gravable que supere el umbral en UVT.",
+        table: {
+          headers: ["Concepto", "Regla técnica", "Impacto en provisión / NIC 12"],
+          rows: [
+            ["Tarifa base Art. 240 ET", "35% general", "Tarifa base para personas jurídicas del régimen ordinario."],
+            ["Sobretasa (38.000 UVT)", "Referencia ~$2.116M (proy. 2027) → 40%", "Aplica en 2027–2028 al superar el umbral; reglas 2029–2030 sujetas al texto final."],
+            ["Descuentos ICA y GMF", "50% en renta (con exclusiones sectoriales)", "Reduce impuesto corriente; conciliar diferencias permanentes y temporarias."],
+            ["Impuesto al patrimonio", "Derogado desde 2027", "Mantener control de vigencias causadas hasta 2026."]
+          ]
+        },
+        calc: "renta",
+        script: "En junta directiva aclaren siempre este punto: el salto del 35% al 40% se detona por renta líquida gravable depurada sobre el umbral en UVT, y se compensa parcialmente con el descuento del 50% de ICA y GMF."
+      },
+      {
+        pill: "Acto 2B · RUGE",
+        title: "Régimen RUGE: estabilidad y tarifa reducida para nueva inversión",
+        lead: "Mecanismo orientado a proyectos de capital con compromisos verificables de ejecución y empleo.",
+        cards: [
+          { kpi: "20% → 26%", cls: "ok", title: "Trayectoria de tarifa", desc: "20% en proyectos iniciados en 2027–2028 y 26% desde 2029 según cumplimiento." },
+          { kpi: "0,1% anual", cls: "warn", title: "Prima de estabilidad", desc: "Aporte anual calculado sobre la inversión ejecutada inscrita." },
+          { kpi: "40% hito", cls: "", title: "Ejecución mínima", desc: "Exige avance mínimo en ventana definida (2 años general / 3 años APP)." }
+        ],
+        script: "El RUGE es una oportunidad real para proyectos de expansión, pero exige control documental estricto de cronogramas, facturas y actas de inicio para no perder el beneficio."
+      },
+      {
+        pill: "Acto 2C · Personas Naturales",
+        title: "Quiénes declaran, qué pasa con el 25% laboral y el tramo del 9%",
+        lead: "La renta exenta laboral del 25% (Art. 206 num. 10 ET) no desaparece como concepto, pero se acota con topes en UVT/pesos (p. ej. referencias de ~$32,9M en ponencia) junto con ajustes en dependientes y límite global.",
+        cards: [
+          { kpi: "1.040 UVT", cls: "warn", title: "Tope ingresos brutos (ref.)", desc: "Baja frente a 1.400 UVT; amplía la base de obligados a declarar (confirmar UVT oficial)." },
+          { kpi: "630 UVT / 40%", cls: "", title: "Exentas y deducciones", desc: "Paso obligado: ingresos brutos − INCRNGO − exentas/deducciones acotadas." },
+          { kpi: "9% marginal", cls: "danger", title: "Primer tramo gravado", desc: "No es tarifa plana sobre el ingreso bruto: opera sobre la base gravable que supera el tramo 0% (ref. 720 UVT)." }
+        ],
+        calc: "natural",
+        script: "A los clientes y empleados debemos explicarles dos cosas: declarar no siempre es pagar, y el 9% se liquida únicamente sobre la base depurada que exceda el tramo exento del 0%."
+      },
+      {
+        pill: "Acto 2D · Seguridad Social y Nómina",
+        title: "Exoneración Art. 114-1, salud, parafiscales y contratistas",
+        lead: "Con SMMLV 2027 de $1.927.746, la exoneración debatida baja de 10 SMMLV a 3 SMMLV ($5.783.238), con 23% marginal sobre excesos (15% salud, 5% ICBF, 3% SENA).",
+        table: {
+          headers: ["Frente", "Detalle técnico", "Riesgo / control"],
+          rows: [
+            ["Cotización base vigente", "Salud 12,5% (4%/8,5%) · Pensión 16% · Caja 4%", "Piso 1 SMMLV, techo 25 SMMLV ($48.193.650)."],
+            ["Exoneración y excesos", "Umbral 3 SMMLV con 23% marginal sobre exceso", "Aclarar que +0,5% por escalones no es regla universal automática; revisar texto final."],
+            ["Contratistas (abril 2027)", "Contratante retiene y gira seguridad social", "Alinear cuentas por pagar, contratos y PILA antes de Q2 2027."]
+          ]
+        },
+        calc: "nomina",
+        script: "Este es el cambio operativo más urgente para Recursos Humanos y Tesorería. Abril de 2027 llega rápido para automatizar la retención de aportes a contratistas."
+      },
+      {
+        pill: "Acto 2E · E-commerce Transfronterizo",
+        title: "Temu, Shein y Amazon: IVA del 19% bajo USD 200 vs. arancel",
+        lead: "Se elimina la exclusión previa de IVA para compras menores a USD 200 en plataformas internacionales.",
+        cards: [
+          { kpi: "19% IVA", cls: "danger", title: "Base de importación", desc: "Aplica sobre envíos elegibles de bajo valor en marketplaces externos." },
+          { kpi: "Arancel aparte", cls: "warn", title: "Diferencia técnica", desc: "El arancel depende de subpartida y régimen aduanero; no debe mezclarse con el IVA en el registro contable." },
+          { kpi: "Reembolsos", cls: "ok", title: "Compras corporativas", desc: "Impacta presupuestos de TI, accesorios, repuestos y legalizaciones de gastos." }
+        ],
+        script: "Si la empresa o sus empleados compran insumos por Temu, Shein o Amazon bajo USD 200, el costo aterrizado cambia: separen siempre IVA y arancel en sus soportes."
+      },
+      {
+        pill: "Acto 2F · Cigarrillos y Vapeadores",
+        title: "Tabaco, nicotina y vapeadores: montos específicos y calendario",
+        lead: "Ajustes de tarifas específicas y nuevos gravámenes con hitos reportados desde mayo de 2027 (referencias de $9.500 por cajetilla en cigarrillos).",
+        cards: [
+          { kpi: "Específico", cls: "warn", title: "Por unidad / cajetilla", desc: "Revisar actualización de listas de precios e inventarios en tránsito." },
+          { kpi: "Vapeadores", cls: "danger", title: "Dispositivos y líquidos", desc: "Parametrizar códigos tributarios y facturación electrónica en POS." },
+          { kpi: "Exógena", cls: "", title: "Cruce de inventarios", desc: "Conciliar compras a importadores frente a ventas gravadas." }
+        ],
+        script: "Para comercio y distribuidores, el control previo a mayo de 2027 es hacer corte de inventario en bodega y ajustar la parametrización del punto de venta."
+      },
+      {
+        pill: "Acto 2G · Licores y Cervezas",
+        title: "Grado alcohólico, transición de IVA y márgenes sectoriales",
+        lead: "Combina componentes específicos/ad valorem por graduación alcohólica (ABV) con transiciones escalonadas de IVA (referencia 5% → 19% por validar en texto final).",
+        cards: [
+          { kpi: "ABV / Grado", cls: "", title: "Clasificación SKU", desc: "Separar cada referencia según grado de alcohol y presentación." },
+          { kpi: "Transición", cls: "warn", title: "Cortes de tarifa", desc: "Confirmar en Diario Oficial fechas exactas para vinos, aperitivos y licores." },
+          { kpi: "Hospitalidad", cls: "ok", title: "Hoteles y eventos", desc: "Recalcular escandallos, cartas y contratos de suministro." }
+        ],
+        script: "Un error de codificación en el grado alcohólico distorsiona el impuesto al consumo y genera diferencias en los cruces con proveedores."
+      },
+      {
+        pill: "Acto 2H · Apuestas y Juegos Online",
+        title: "IVA del 19% sobre el GGR en juegos por internet",
+        lead: "La base gravable técnica es el Gross Gaming Revenue (apuestas totales menos premios pagados), no el recaudo bruto de las pasarelas de pago.",
+        cards: [
+          { kpi: "GGR", cls: "ok", title: "Base técnica", desc: "Depurar premios pagados y dinero en custodia de usuarios." },
+          { kpi: "19%", cls: "warn", title: "Liquidación periódica", desc: "Conciliación diaria entre plataforma, billeteras y contabilidad." },
+          { kpi: "Contracargos", cls: "danger", title: "Bonos y reversos", desc: "Documentar políticamente promociones y ajustes de cartera." }
+        ],
+        script: "En operadores digitales la auditoría clave está en separar fondos de terceros en custodia del ingreso neto GGR que realmente causa IVA."
+      },
+      {
+        pill: "Acto 3 · Alivios DIAN",
+        title: "Ventana de saneamiento: descuento del 95% y normalización",
+        lead: "Una oportunidad táctica para sanear pasivos fiscales y controversias antes de mitad de año.",
+        cards: [
+          { kpi: "95% dto.", cls: "ok", title: "Sanciones e intereses", desc: "Alivio para ponerse al día con la DIAN hasta el 30 de junio de 2027." },
+          { kpi: "Activos", cls: "warn", title: "Normalización", desc: "Evaluar activos omitidos, saldos en el exterior y criptoactivos." },
+          { kpi: "Prescripción", cls: "", title: "Auditoría previa", desc: "No acogerse a ciegas: revisar firmeza, prescripción y liquidez real." }
+        ],
+        script: "El descuento del 95% es valioso, pero requiere un diagnóstico legal y financiero previo para pagar únicamente lo que sea procedente."
+      },
+      {
+        pill: "Acto 4 · Cierre y Plan de Acción",
+        title: "Checklist inmediato para contadores y administradores financieros",
+        lead: "En 2027 el Gobierno busca rescatar las finanzas públicas; nuestro rol es rescatar la liquidez, la tranquilidad y el cumplimiento de nuestras organizaciones.",
+        items: [
+          "1. Confirmar el texto definitivo sancionado, número de ley y valores oficiales de UVT y SMMLV 2027.",
+          "2. Actualizar códigos de IVA, impuesto al consumo, descuentos de ICA/GMF y provisión de renta en el ERP.",
+          "3. Ejecutar piloto de retención y giro de seguridad social de contratistas antes de abril de 2027.",
+          "4. Auditar contingencias DIAN y liquidez antes del 30 de junio de 2027 para evaluar alivios del 95%."
+        ],
+        script: "Colegas: quien parametrice y modele en enero liderará con claridad todo el 2027. Gracias por su tiempo."
+      }
+    ];
+
+    let idx = 0, showScript = false;
+    const slideContainer = document.getElementById("slideContainer");
+    const speakerBox = document.getElementById("speakerBox");
+    const speakerText = document.getElementById("speakerText");
+    const counter = document.getElementById("counter");
+    const progressBar = document.getElementById("progressBar");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function calcWidget(type) {
+      if (type === "renta") {
+        return `
+          <div class="calc-box">
+            <strong>Simulador rápido — Sobretasa Renta Jurídica</strong>
+            <div class="calc-row">
+              <label>Renta líquida gravable (COP millones)
+                <input id="rlInput" type="number" value="2300" min="0" step="50" />
+              </label>
+              <label>Umbral referencia (COP millones)
+                <input id="umbralInput" type="number" value="2116" min="1" step="10" />
+              </label>
+            </div>
+            <div class="calc-out" id="calcOut"></div>
+          </div>`;
+      }
+      if (type === "natural") {
+        return `
+          <div class="calc-box">
+            <strong>Simulador ilustrativo — Depuración y tramo 9% (referencia UVT)</strong>
+            <div class="calc-row">
+              <label>Ingreso bruto anual (COP) <input id="ingNat" type="number" value="120000000" step="1000000" /></label>
+              <label>Exentas/deducciones (COP) <input id="dedNat" type="number" value="32900000" step="500000" /></label>
+              <label>UVT referencia (COP) <input id="uvtRef" type="number" value="55673" step="100" /></label>
+            </div>
+            <div class="calc-out" id="outNat"></div>
+          </div>`;
+      }
+      if (type === "nomina") {
+        return `
+          <div class="calc-box">
+            <strong>Simulador de referencia — Exceso sobre 3 SMMLV ($5.783.238 en 2027)</strong>
+            <div class="calc-row">
+              <label>Salario / IBC mensual (COP) <input id="salNom" type="number" value="8000000" step="100000" /></label>
+            </div>
+            <div class="calc-out" id="outNom"></div>
+          </div>`;
+      }
+      return "";
+    }
+
+    function bindCalc(type) {
+      if (type === "renta") {
+        const rl = document.getElementById("rlInput");
+        const um = document.getElementById("umbralInput");
+        const out = document.getElementById("calcOut");
+        const upd = () => {
+          const r = Number(rl.value || 0), u = Number(um.value || 0);
+          const tasa = r >= u ? 0.40 : 0.35;
+          out.innerHTML = `Tarifa estimada: <strong>${(tasa * 100).toFixed(0)}%</strong> · Impuesto teórico s/ base: <strong>$${(r * tasa).toLocaleString("es-CO")}M COP</strong> (${r >= u ? "aplica sobretasa de 5 pts" : "bajo umbral de sobretasa"}).`;
+        };
+        rl.oninput = um.oninput = upd; upd();
+      }
+      if (type === "natural") {
+        const i = document.getElementById("ingNat"), d = document.getElementById("dedNat"), u = document.getElementById("uvtRef"), o = document.getElementById("outNat");
+        const fn = () => {
+          const base = Math.max(0, Number(i.value || 0) - Number(d.value || 0));
+          const uvt = Math.max(1, Number(u.value || 55673));
+          const tramo9 = Math.max(0, Math.min(base, 1090 * uvt) - 720 * uvt) * 0.09;
+          o.innerHTML = `Base depurada estimada: <strong>$${Math.round(base).toLocaleString("es-CO")}</strong> (${(base / uvt).toFixed(0)} UVT) · Estimación ilustrativa escalón 9%: <strong>$${Math.round(tramo9).toLocaleString("es-CO")}</strong>.`;
+        };
+        i.oninput = d.oninput = u.oninput = fn; fn();
+      }
+      if (type === "nomina") {
+        const s = document.getElementById("salNom"), o = document.getElementById("outNom");
+        const fn = () => {
+          const tope = 3 * SMMLV_2027;
+          const exc = Math.max(0, Number(s.value || 0) - tope);
+          const ap23 = exc * 0.23;
+          o.innerHTML = `Exceso sobre 3 SMMLV: <strong>$${Math.round(exc).toLocaleString("es-CO")}</strong> · Aporte marginal ilustrativo (23%): <strong>$${Math.round(ap23).toLocaleString("es-CO")}</strong> (caja 4% aparte).`;
+        };
+        s.oninput = fn; fn();
+      }
+    }
+
+    function render() {
+      const s = slides[idx];
+      const cards = s.cards ? `<div class="grid">${s.cards.map(c => `<article class="card"><div class="kpi ${c.cls}">${c.kpi}</div><div class="card-title">${c.title}</div><p>${c.desc}</p></article>`).join("")}</div>` : "";
+      const table = s.table ? `<table><thead><tr>${s.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${s.table.rows.map(r => `<tr>${r.map(d => `<td>${d}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "";
+      const items = s.items ? `<ul class="checklist">${s.items.map(t => `<li><span>✓</span><span>${t}</span></li>`).join("")}</ul>` : "";
+
+      slideContainer.innerHTML = `
+        <div class="pill">${s.pill}</div>
+        <h2>${s.title}</h2>
+        <p class="lead">${s.lead}</p>
+        ${cards}${table}${items}${calcWidget(s.calc)}
+        <div class="notice">Nota técnica: los montos en pesos son referencias ilustrativas sujetas a sanción presidencial, texto definitivo publicado en el Diario Oficial y valores oficiales de UVT/SMMLV 2027.</div>
+      `;
+      bindCalc(s.calc);
+      speakerText.textContent = s.script;
+      speakerBox.classList.toggle("visible", showScript);
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+      progressBar.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === slides.length - 1;
+    }
+
+    prevBtn.onclick = () => { if (idx > 0) { idx--; render(); } };
+    nextBtn.onclick = () => { if (idx < slides.length - 1) { idx++; render(); } };
+    document.getElementById("toggleScript").onclick = () => { showScript = !showScript; render(); };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" && idx < slides.length - 1) { idx++; render(); }
+      if (e.key === "ArrowLeft" && idx > 0) { idx--; render(); }
+    });
+    render();
+  </script>
+</body>
+</html>
