@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diccionario Interactivo: Inglés Financiero, Contable y de Nómina</title>
+    <style>
+        /* =========================================
+           VARIABLES DE DISEÑO (MODO CLARO / OSCURO)
+           ========================================= */
+        :root {
+            /* Paleta Corporativa: Azul Oscuro, Marfil/Blanco, Esmeralda/Turquesa y Dorado Sutil */
+            --bg-page: #F6F7F9;
+            --bg-surface: #FFFFFF;
+            --bg-surface-alt: #F0F3F6;
+            --text-primary: #0F1E2E;
+            --text-secondary: #435365;
+            --text-muted: #6C7D8F;
+            --border-color: #DCE2E8;
+            --border-strong: #C3CDD7;
+
+            --navy: #0B2545;
+            --navy-dark: #07192F;
+            --navy-light: #EBF1F7;
+
+            --teal: #0D9488;
+            --teal-dark: #0F766E;
+            --teal-light: #E6F7F5;
+
+            --gold: #B45309;
+            --gold-bg: #FEF3C7;
+            --gold-border: #FCD34D;
+
+            --danger: #DC2626;
+            --danger-light: #FEE2E2;
+            --success: #059669;
+            --success-light: #D1FAE5;
+
+            --shadow-sm: 0 1px 3px rgba(11, 37, 69, 0.06);
+            --shadow-md: 0 4px 12px rgba(11, 37, 69, 0.08);
+            --shadow-lg: 0 12px 28px rgba(11, 37, 69, 0.12);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #0A111A;
+            --bg-surface: #111B27;
+            --bg-surface-alt: #182536;
+            --text-primary: #F1F5F9;
+            --text-secondary: #CBD5E1;
+            --text-muted: #94A3B8;
+            --border-color: #243447;
+            --border-strong: #334863;
+
+            --navy: #38BDF8;
+            --navy-dark: #0EA5E9;
+            --navy-light: rgba(56, 189, 248, 0.12);
+
+            --teal: #2DD4BF;
+            --teal-dark: #14B8A6;
+            --teal-light: rgba(45, 212, 191, 0.14);
+
+            --gold: #FBBF24;
+            --gold-bg: rgba(251, 191, 36, 0.14);
+            --gold-border: rgba(251, 191, 36, 0.35);
+
+            --danger: #F87171;
+            --danger-light: rgba(248, 113, 113, 0.15);
+            --success: #34D399;
+            --success-light: rgba(52, 211, 153, 0.15);
+
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.55);
+        }
+
+        /* =========================================
+           RESET & ESTILOS BASE
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 64px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+
+        @media (min-width: 640px) {
+            .container { padding: 28px 24px; }
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        /* =========================================
+           HEADER EJECUTIVO
+           ========================================= */
+        .header {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 820px) {
+            .header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+            }
+        }
+
+        .brand-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--gold-bg);
+            color: var(--gold);
+            border: 1px solid var(--gold-border);
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        @media (min-width: 640px) {
+            h1 { font-size: 2.1rem; }
+        }
+
+        .subtitle {
+            font-size: 0.96rem;
+            color: var(--text-secondary);
+            max-width: 720px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-icon-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .btn-icon-label:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        .speed-toggle {
+            display: inline-flex;
+            background-color: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 3px;
+        }
+
+        .speed-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .speed-btn.active {
+            background-color: var(--bg-surface);
+            color: var(--teal);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* =========================================
+           KPIs & BARRA DE PROGRESO
+           ========================================= */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        @media (min-width: 860px) {
+            .kpi-grid {
+                grid-template-columns: 1fr 1.4fr 1fr;
+                gap: 16px;
+            }
+        }
+
+        .kpi-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .kpi-card.progress-card {
+            grid-column: span 2;
+        }
+
+        @media (min-width: 860px) {
+            .kpi-card.progress-card {
+                grid-column: span 1;
+            }
+        }
+
+        .kpi-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .kpi-label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .kpi-val {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.15;
+        }
+
+        .kpi-sub {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            background-color: var(--bg-surface-alt);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--teal), #14B8A6, var(--gold));
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* =========================================
+           PESTAÑAS DE MODO DE APRENDIZAJE
+           ========================================= */
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background-color: var(--bg-surface-alt);
+            padding: 6px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .mode-tab {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 11px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .mode-tab:hover {
+            color: var(--text-primary);
+        }
+
+        .mode-tab.active {
+            background-color: var(--bg-surface);
+            color: var(--navy);
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (max-width: 560px) {
+            .mode-tab {
+                flex-direction: column;
+                gap: 4px;
+                font-size: 0.78rem;
+                padding: 9px 6px;
+            }
+        }
+
+        /* =========================================
+           CONTROLES DE BÚSQUEDA Y FILTROS
+           ========================================= */
+        .controls-panel {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        @media (min-width: 720px) {
+            .search-row {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 11px 38px 11px 42px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-surface-alt);
+            color: var(--text-primary);
+            font-size: 0.94rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--teal);
+            background-color: var(--bg-surface);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: var(--border-color);
+            color: var(--text-primary);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .status-filter-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .status-btn {
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-surface);
+            color: var(--text-secondary);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .status-btn.active {
+            background-color: var(--teal-light);
+            border-color: var(--teal);
+            color: var(--teal-dark);
+        }
+
+        .view-switcher {
+            display: inline-flex;
+            background-color: var(--bg-surface-alt);
+            padding: 3px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .view-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .view-btn.active {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .category-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cat-pill {
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-surface);
+            color: var(--text-secondary);
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .cat-pill:hover {
+            border-color: var(--navy);
+            color: var(--text-primary);
+        }
+
+        .cat-pill.active {
+            background-color: #0B2545;
+            border-color: #0B2545;
+            color: #FFFFFF;
+        }
+
+        [data-theme="dark"] .cat-pill.active {
+            background-color: var(--teal);
+            border-color: var(--teal);
+            color: #0A111A;
+        }
+
+        .pill-count {
+            font-size: 0.72rem;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background-color: rgba(128, 128, 128, 0.16);
+        }
+
+        .cat-pill.active .pill-count {
+            background-color: rgba(255, 255, 255, 0.22);
+        }
+
+        /* Colores de etiquetas por categoría */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }
+
+        .badge-accounting { background: #E0E7FF; color: #3730A3; }
+        .badge-finance    { background: #DCFCE7; color: #166534; }
+        .badge-payroll    { background: #FEF3C7; color: #92400E; }
+        .badge-recon      { background: #CCFBF1; color: #115E59; }
+        .badge-treasury   { background: #E0F2FE; color: #075985; }
+        .badge-ar         { background: #F3E8FF; color: #6B21A8; }
+
+        [data-theme="dark"] .badge-accounting { background: rgba(129, 140, 248, 0.2); color: #A5B4FC; }
+        [data-theme="dark"] .badge-finance    { background: rgba(74, 222, 128, 0.18); color: #86EFAC; }
+        [data-theme="dark"] .badge-payroll    { background: rgba(251, 191, 36, 0.18); color: #FDE68A; }
+        [data-theme="dark"] .badge-recon      { background: rgba(45, 212, 191, 0.18); color: #99F6E4; }
+        [data-theme="dark"] .badge-treasury   { background: rgba(56, 189, 248, 0.2); color: #BAE6FD; }
+        [data-theme="dark"] .badge-ar         { background: rgba(192, 132, 252, 0.2); color: #E9D5FF; }
+
+        /* =========================================
+           MODO 1: EXPLORADOR (TARJETAS)
+           ========================================= */
+        .section-panel {
+            display: none;
+        }
+
+        .section-panel.active {
+            display: block;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1080px) {
+            .cards-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .term-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .term-card:hover {
+            border-color: var(--teal);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .term-card.mastered {
+            border-left: 4px solid var(--success);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .card-term-en {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.25;
+        }
+
+        .acronym-tag {
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.72rem;
+            font-weight: 800;
+            background-color: var(--gold-bg);
+            color: var(--gold);
+            border: 1px solid var(--gold-border);
+            padding: 1px 6px;
+            border-radius: 5px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .card-term-es {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--teal-dark);
+            margin-top: 2px;
+        }
+
+        [data-theme="dark"] .card-term-es {
+            color: var(--teal);
+        }
+
+        .phonetic {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin: 4px 0 10px;
+        }
+
+        .card-def {
+            font-size: 0.89rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .example-box {
+            background-color: var(--bg-surface-alt);
+            border-left: 3px solid var(--teal);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding: 9px 11px;
+            margin-bottom: 14px;
+            font-size: 0.82rem;
+        }
+
+        .example-en {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .example-es {
+            color: var(--text-muted);
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-group-sm {
+            display: flex;
+            gap: 6px;
+        }
+
+        .action-btn {
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-surface-alt);
+            color: var(--text-primary);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+            background-color: var(--teal-light);
+        }
+
+        .master-btn {
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-surface);
+            color: var(--text-secondary);
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .master-btn.active {
+            background-color: var(--success-light);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        /* Vista de Tabla */
+        .table-wrap {
+            display: none;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow-x: auto;
+            box-shadow: var(--shadow-sm);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 820px;
+            text-align: left;
+        }
+
+        thead {
+            background-color: var(--bg-surface-alt);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            padding: 12px 14px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            vertical-align: top;
+        }
+
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover { background-color: var(--bg-surface-alt); }
+
+        /* Estado vacío */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 48px 20px;
+            background-color: var(--bg-surface);
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius-lg);
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           MODO 2: FLASHCARDS 3D
+           ========================================= */
+        .flashcard-stage {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .fc-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .flip-container {
+            perspective: 1200px;
+            width: 100%;
+            height: 360px;
+            cursor: pointer;
+            margin-bottom: 18px;
+        }
+
+        .flip-card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .flip-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .flip-front {
+            border-top: 5px solid var(--navy);
+        }
+
+        .flip-back {
+            transform: rotateY(180deg);
+            border-top: 5px solid var(--teal);
+            align-items: flex-start;
+            text-align: left;
+            justify-content: flex-start;
+            overflow-y: auto;
+        }
+
+        .fc-word {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin: 14px 0 6px;
+        }
+
+        @media (max-width: 520px) {
+            .fc-word { font-size: 1.55rem; }
+            .flip-container { height: 390px; }
+        }
+
+        .fc-hint {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 18px;
+        }
+
+        .fc-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .fc-btn {
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .fc-btn:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        .fc-btn.primary {
+            background-color: #0B2545;
+            border-color: #0B2545;
+            color: #FFFFFF;
+        }
+
+        [data-theme="dark"] .fc-btn.primary {
+            background-color: var(--teal);
+            border-color: var(--teal);
+            color: #0A111A;
+        }
+
+        /* =========================================
+           MODO 3: MINI-QUIZ DINÁMICO
+           ========================================= */
+        .quiz-card {
+            max-width: 720px;
+            margin: 0 auto;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .quiz-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .quiz-stat-pill {
+            background-color: var(--bg-surface-alt);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .quiz-prompt-type {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--teal);
+            margin-bottom: 6px;
+        }
+
+        .quiz-question-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 18px;
+            line-height: 1.35;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .quiz-option {
+            text-align: left;
+            padding: 13px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-surface-alt);
+            color: var(--text-primary);
+            font-size: 0.94rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quiz-option:hover:not(:disabled) {
+            border-color: var(--teal);
+            background-color: var(--teal-light);
+        }
+
+        .quiz-option.correct {
+            background-color: var(--success-light);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .quiz-option.wrong {
+            background-color: var(--danger-light);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .quiz-feedback {
+            display: none;
+            padding: 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.89rem;
+            margin-bottom: 18px;
+            line-height: 1.45;
+        }
+
+        .quiz-feedback.show { display: block; }
+        .quiz-feedback.ok { background: var(--success-light); border: 1px solid var(--success); color: var(--text-primary); }
+        .quiz-feedback.err { background: var(--danger-light); border: 1px solid var(--danger); color: var(--text-primary); }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* =========================================
+           TOAST DE NOTIFICACIÓN
+           ========================================= */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: #0B2545;
+            color: #FFFFFF;
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            font-size: 0.86rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.25s ease;
+            z-index: 1200;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <div>
+                <div class="brand-eyebrow">Vocabulario Técnico Ejecutivo · EN ↔ ES</div>
+                <h1>Diccionario Interactivo: Inglés Financiero, Contable y de Nómina</h1>
+                <p class="subtitle">Domina los términos esenciales para contabilidad, finanzas, nómina, conciliaciones, tesorería y cuentas por cobrar con audio real, tarjetas 3D y práctica interactiva.</p>
+            </div>
+            <div class="header-actions">
+                <div class="speed-toggle" title="Velocidad de pronunciación">
+                    <button type="button" id="speedNormal" class="speed-btn active">🔊 1.0x</button>
+                    <button type="button" id="speedSlow" class="speed-btn">🐢 0.7x</button>
+                </div>
+                <button type="button" id="themeToggle" class="btn-icon-label">
+                    <span id="themeIcon">🌙</span> <span id="themeText">Modo oscuro</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- KPIs -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Total de términos</span>
+                    <span>📚</span>
+                </div>
+                <div class="kpi-val" id="kpiTotal">0</div>
+                <div class="kpi-sub">6 áreas clave</div>
+            </div>
+
+            <div class="kpi-card progress-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Progreso dominado</span>
+                    <span id="kpiPercent" style="font-size:0.86rem; font-weight:800; color:var(--teal);">0%</span>
+                </div>
+                <div class="kpi-val"><span id="kpiMastered">0</span> <span style="font-size:0.95rem; font-weight:600; color:var(--text-muted);">aprendidos</span></div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-label">Categoría activa</span>
+                    <span>🏷️</span>
+                </div>
+                <div class="kpi-val" style="font-size:1.15rem;" id="kpiCategory">Todos</div>
+                <div class="kpi-sub" id="kpiShowing">Mostrando todos</div>
+            </div>
+        </section>
+
+        <!-- PESTAÑAS DE MODO -->
+        <nav class="mode-tabs" role="tablist">
+            <button type="button" class="mode-tab active" data-mode="explorer">📖 Modo Explorador</button>
+            <button type="button" class="mode-tab" data-mode="flashcards">🗂️ Flashcards 3D</button>
+            <button type="button" class="mode-tab" data-mode="quiz">🎯 Mini-Quiz Dinámico</button>
+        </nav>
+
+        <!-- BUSCADOR Y FILTROS (Compartidos para Explorador y Flashcards) -->
+        <section class="controls-panel" id="controlsPanel">
+            <div class="search-row">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Buscar por término en inglés, español, sigla (EBS, DSO, EBITDA) o definición...">
+                    <button type="button" id="clearSearch" class="clear-btn" title="Limpiar">✕</button>
+                </div>
+
+                <div class="status-filter-group">
+                    <button type="button" class="status-btn active" data-status="all">Todos</button>
+                    <button type="button" class="status-btn" data-status="pending">Pendientes</button>
+                    <button type="button" class="status-btn" data-status="mastered">Dominados ✓</button>
+                </div>
+
+                <div class="view-switcher" id="viewSwitcher">
+                    <button type="button" id="viewCardsBtn" class="view-btn active">⊞ Tarjetas</button>
+                    <button type="button" id="viewTableBtn" class="view-btn">☰ Tabla</button>
+                </div>
+            </div>
+            <div class="category-pills" id="categoryPills"></div>
+        </section>
+
+        <!-- SECCIÓN 1: EXPLORADOR -->
+        <section id="sectionExplorer" class="section-panel active">
+            <div id="cardsGrid" class="cards-grid"></div>
+            <div id="tableWrap" class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Término en inglés</th>
+                            <th>Traducción</th>
+                            <th>Categoría</th>
+                            <th>Definición</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            <div id="emptyState" class="empty-state">
+                <h3>No se encontraron términos</h3>
+                <p>Prueba cambiando la búsqueda, el filtro de estado o seleccionando "Todos".</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: FLASHCARDS 3D -->
+        <section id="sectionFlashcards" class="section-panel">
+            <div class="flashcard-stage" id="flashcardStage">
+                <div class="fc-meta">
+                    <span id="fcCounter">Tarjeta 1 de 68</span>
+                    <span id="fcCategoryBadge" class="badge badge-accounting">Contabilidad</span>
+                </div>
+
+                <div class="flip-container" id="flipContainer">
+                    <div class="flip-card" id="flipCard">
+                        <div class="flip-face flip-front">
+                            <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); font-weight:700;">Término en inglés</span>
+                            <div class="fc-word" id="fcWordEn">Journal Entry</div>
+                            <div class="phonetic" id="fcPhonetic">/yúr-nal én-tri/</div>
+                            <button type="button" class="action-btn" style="margin-top:12px;" id="fcAudioFrontBtn">🔊 Escuchar pronunciación</button>
+                            <div class="fc-hint">Haz clic en la tarjeta para ver la traducción y el ejemplo ↻</div>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--teal); font-weight:800;">Traducción y contexto</span>
+                                <button type="button" class="action-btn" id="fcAudioBackBtn">🔊 Audio</button>
+                            </div>
+                            <div style="font-size:1.45rem; font-weight:800; color:var(--text-primary); margin-bottom:10px;" id="fcWordEs">Asiento contable</div>
+                            <p style="font-size:0.95rem; color:var(--text-secondary); margin-bottom:14px;" id="fcDef"></p>
+                            <div class="example-box" style="width:100%;">
+                                <div class="example-en" id="fcExEn"></div>
+                                <div class="example-es" id="fcExEs"></div>
+                            </div>
+                            <div class="fc-hint" style="margin-top:auto; width:100%; text-align:center;">Haz clic para volver al frente ↻</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fc-controls">
+                    <button type="button" class="fc-btn" id="fcPrevBtn">← Anterior</button>
+                    <button type="button" class="fc-btn" id="fcShuffleBtn">🔀 Mezclar</button>
+                    <button type="button" class="fc-btn" id="fcMasterBtn">○ Marcar dominado</button>
+                    <button type="button" class="fc-btn primary" id="fcNextBtn">Siguiente →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: MINI-QUIZ DINÁMICO -->
+        <section id="sectionQuiz" class="section-panel">
+            <div class="quiz-card">
+                <div class="quiz-stats">
+                    <div class="quiz-stat-pill">Puntaje: <span id="quizScore" style="color:var(--teal);">0</span></div>
+                    <div class="quiz-stat-pill">Respondidas: <span id="quizAnswered">0</span></div>
+                    <div class="quiz-stat-pill">🔥 Racha: <span id="quizStreak" style="color:var(--gold);">0</span></div>
+                </div>
+
+                <div id="quizQuestionArea">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+                        <span class="quiz-prompt-type" id="quizPromptType">Inglés → Español</span>
+                        <button type="button" class="action-btn" id="quizAudioBtn" style="display:none;">🔊 Escuchar término</button>
+                    </div>
+                    <div class="quiz-question-text" id="quizQuestionText"></div>
+                    <div class="quiz-options" id="quizOptions"></div>
+                    <div class="quiz-feedback" id="quizFeedback"></div>
+                    <div class="quiz-footer">
+                        <button type="button" class="fc-btn" id="quizResetBtn">🔄 Reiniciar contador</button>
+                        <button type="button" class="fc-btn primary" id="quizNextBtn" style="display:none;">Siguiente pregunta →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script>
+        /* =========================================
+           BASE DE DATOS DE 68 TÉRMINOS (6 CATEGORÍAS)
+           ========================================= */
+        const VOCAB = [
+            // 1. CONTABILIDAD (Accounting) - 12 términos
+            { id: 1, en: "Journal Entry", acronym: "JE", es: "Asiento contable", phonetic: "/yúr-nal én-tri/", cat: "Contabilidad", badge: "badge-accounting",
+              def: "Registro formal de una transacción financiera en el libro diario, indicando débitos y créditos.",
+              exEn: "Please post the month-end adjusting journal entry before closing.", exEs: "Por favor contabiliza el asiento contable de ajuste de fin de mes antes del cierre." },
+            { id: 2, en: "General Ledger", acronym: "GL", es: "Libro mayor", phonetic: "/yé-ne-ral léd-yer/", cat: "Contabilidad", badge: "badge-accounting",
+              def: "Registro maestro donde se consolidan todas las cuentas y movimientos contables de la empresa.",
+              exEn: "We need to reconcile the bank account against the general ledger.", exEs: "Necesitamos conciliar la cuenta bancaria contra el libro mayor." },
+            { id: 3, en: "Trial Balance", acronym: "", es: "Balance de comprobación", phonetic: "/trái-al bá-lans/", cat: "Contabilidad", badge: "badge-accounting",
+              def: "Informe que lista los saldos de todas las cuentas contables para verificar que débitos y créditos cuadren.",
+              exEn: "The preliminary trial balance shows a variance in the suspense account.", exEs: "El balance de comprobación preliminar muestra una diferencia en la cuenta transitoria." },
+            { id: 4, en: "Chart of Accounts", acronym: "CoA", es: "Plan de cuentas", phonetic: "/chart ov a-káunts/", cat: "Contabilidad", badge: "badge-accounting",
+              def: "Listado estructurado de todos los códigos y nombres de cuentas contables que utiliza una compañía.",
+              exEn: "A new expense code was added to the chart of accounts in SAP.", exEs: "Se agregó un nuevo código de gasto al plan de cuentas en SAP." },
+            { id: 5, en: "Accrual", acronym: "", es: "Devengo / Provisión acumulada", phonetic: "/a-krú-al/", cat: "Contabilidad", badge: "badge-accounting",
+              def: "Reconocimiento de un gasto o ingreso en el periodo en que ocurre, aunque aún no se haya pagado o cobrado.",
+              exEn: "We booked an accrual for the consulting services received in December.", exEs: "Registramos una provisión por los servicios de consultoría recibidos en diciembre." },
+            { id: 6, en: "Deferred Revenue", acronym: "", es: "Ingreso diferido / no devengado", phonetic: "/di-férd ré-ve-niu/", cat: "Contabilidad", badge: "badge-accounting",
+              def: "Dinero cobrado por adelantado por bienes o servicios que aún no se han entregado (pasivo hasta devengarse).",
+              exEn: "Annual subscriptions are recorded as deferred revenue and amortized monthly.", exEs: "Las suscripciones anuales se registran como ingreso diferido y se amortizan mensualmente." },
+            { id: 7, en: "Depreciation", acronym: "", es: "Depreciación", phonetic: "/di-pri-shi-éi-shon/", cat: "Contabilidad", badge: "badge-accounting",
+              def: "Distribución sistemática del costo de un activo físico (maquinaria, equipos) a lo largo de su vida útil.",
+              exEn: "Monthly depreciation on office equipment was posted automatically.", exEs: "La depreciación mensual de los equipos de oficina se contabilizó automáticamente." },
+            { id: 8, en: "Amortization", acronym: "", es: "Amortización", phonetic: "/a-mor-ti-zéi-shon/", cat: "Contabilidad", badge: "badge-accounting",
+              def: "Distribución gradual del costo de un activo intangible (software, patentes) o pago gradual de una deuda.",
+              exEn: "Software license amortization is recognized over three years.", exEs: "La amortización de la licencia de software se reconoce durante tres años." },
+            { id: 9, en: "Balance Sheet", acronym: "", es: "Balance general / Estado de situación financiera", phonetic: "/bá-lans shit/", cat: "Contabilidad", badge: "badge-accounting",
+              def: "Estado financiero que muestra los activos, pasivos y patrimonio de la empresa en una fecha determinada.",
+              exEn: "The CFO requested the updated balance sheet for Q4.", exEs: "El director financiero solicitó el balance general actualizado del cuarto trimestre." },
+            { id: 10, en: "Income Statement", acronym: "P&L", es: "Estado de resultados (Pérdidas y Ganancias)", phonetic: "/ín-kom stéit-ment/", cat: "Contabilidad", badge: "badge-accounting",
+              def: "Informe financiero que resume los ingresos, costos y gastos de un periodo para mostrar la utilidad o pérdida.",
+              exEn: "Operating expenses decreased by 5% on this month's P&L.", exEs: "Los gastos operativos disminuyeron un 5% en el estado de resultados de este mes." },
+            { id: 11, en: "Fiscal Year", acronym: "FY", es: "Año fiscal / Ejercicio contable", phonetic: "/fís-kal yir/", cat: "Contabilidad", badge: "badge-accounting",
+              def: "Periodo de 12 meses utilizado por la empresa para preparar reportes financieros e impuestos.",
+              exEn: "Our fiscal year ends on December 31st.", exEs: "Nuestro año fiscal cierra el 31 de diciembre." },
+            { id: 12, en: "Audit Trail", acronym: "", es: "Pista de auditoría / Trazabilidad", phonetic: "/ó-dit treil/", cat: "Contabilidad", badge: "badge-accounting",
+              def: "Registro cronológico de documentos y cambios que permite rastrear cualquier cifra hasta su origen.",
+              exEn: "Every parked document must have a clear audit trail for reviewers.", exEs: "Todo documento preliminar debe tener una trazabilidad clara para los revisores." },
+
+            // 2. FINANZAS (Finance) - 12 términos
+            { id: 13, en: "Cash Flow", acronym: "", es: "Flujo de caja / Flujo de efectivo", phonetic: "/kash flou/", cat: "Finanzas", badge: "badge-finance",
+              def: "Movimiento real de entradas y salidas de dinero en efectivo de una empresa durante un periodo.",
+              exEn: "Positive operating cash flow allows us to fund expansion internally.", exEs: "Un flujo de caja operativo positivo nos permite financiar la expansión internamente." },
+            { id: 14, en: "Working Capital", acronym: "", es: "Capital de trabajo", phonetic: "/wér-king ká-pi-tal/", cat: "Finanzas", badge: "badge-finance",
+              def: "Diferencia entre activos corrientes y pasivos corrientes; mide la capacidad operativa a corto plazo.",
+              exEn: "Faster collections will significantly improve our working capital.", exEs: "Una cobranza más rápida mejorará significativamente nuestro capital de trabajo." },
+            { id: 15, en: "EBITDA", acronym: "EBITDA", es: "Utilidad antes de intereses, impuestos, depreciación y amortización", phonetic: "/í-bit-da/", cat: "Finanzas", badge: "badge-finance",
+              def: "Indicador clave de rentabilidad operativa pura del negocio sin el efecto de financiación ni impuestos.",
+              exEn: "The company achieved a 22% EBITDA margin this quarter.", exEs: "La empresa logró un margen EBITDA del 22% este trimestre." },
+            { id: 16, en: "Profit Margin", acronym: "", es: "Margen de ganancia / Margen de utilidad", phonetic: "/pró-fit már-yin/", cat: "Finanzas", badge: "badge-finance",
+              def: "Porcentaje de los ingresos que se convierte en utilidad después de descontar costos y gastos.",
+              exEn: "Higher labor costs reduced our net profit margin.", exEs: "Los mayores costos laborales redujeron nuestro margen de utilidad neta." },
+            { id: 17, en: "Gross Revenue", acronym: "", es: "Ingresos brutos / Ventas brutas", phonetic: "/gros ré-ve-niu/", cat: "Finanzas", badge: "badge-finance",
+              def: "Total de ventas facturadas antes de restar descuentos, devoluciones o impuestos sobre las ventas.",
+              exEn: "Gross revenue grew by 14% year over year.", exEs: "Los ingresos brutos crecieron un 14% interanual." },
+            { id: 18, en: "Net Income", acronym: "", es: "Utilidad neta / Beneficio neto", phonetic: "/net ín-kom/", cat: "Finanzas", badge: "badge-finance",
+              def: "Ganancia final de la empresa después de deducir todos los costos, gastos operativos, intereses e impuestos.",
+              exEn: "Net income exceeded the board's expectations for the year.", exEs: "La utilidad neta superó las expectativas de la junta para el año." },
+            { id: 19, en: "Break-even Point", acronym: "", es: "Punto de equilibrio", phonetic: "/bréik í-ven point/", cat: "Finanzas", badge: "badge-finance",
+              def: "Nivel de ventas en el cual los ingresos totales igualan a los costos totales (sin ganancia ni pérdida).",
+              exEn: "We need to sell 5,000 units per month to reach the break-even point.", exEs: "Necesitamos vender 5.000 unidades al mes para alcanzar el punto de equilibrio." },
+            { id: 20, en: "Budget Variance", acronym: "", es: "Variación presupuestaria / Desviación", phonetic: "/bá-yet vé-ri-ans/", cat: "Finanzas", badge: "badge-finance",
+              def: "Diferencia entre el resultado real y lo que estaba planeado en el presupuesto.",
+              exEn: "Please explain the unfavorable budget variance in travel expenses.", exEs: "Por favor explica la desviación presupuestaria desfavorable en gastos de viaje." },
+            { id: 21, en: "Return on Investment", acronym: "ROI", es: "Retorno sobre la inversión", phonetic: "/ri-térn on in-vést-ment/", cat: "Finanzas", badge: "badge-finance",
+              def: "Métrica que evalúa la rentabilidad obtenida respecto al dinero invertido en un proyecto o activo.",
+              exEn: "The new automation tool delivered a 150% ROI in year one.", exEs: "La nueva herramienta de automatización generó un ROI del 150% en el primer año." },
+            { id: 22, en: "Liquidity", acronym: "", es: "Liquidez", phonetic: "/li-kuí-di-ti/", cat: "Finanzas", badge: "badge-finance",
+              def: "Facilidad y rapidez con que una empresa puede convertir sus activos en efectivo para cubrir deudas inmediatas.",
+              exEn: "Maintaining strong liquidity is essential during economic uncertainty.", exEs: "Mantener una liquidez sólida es esencial en épocas de incertidumbre económica." },
+            { id: 23, en: "Solvency", acronym: "", es: "Solvencia", phonetic: "/sól-ven-si/", cat: "Finanzas", badge: "badge-finance",
+              def: "Capacidad de la empresa para cumplir con todas sus obligaciones financieras a largo plazo.",
+              exEn: "The bank reviewed our solvency ratios before approving the loan.", exEs: "El banco revisó nuestros índices de solvencia antes de aprobar el préstamo." },
+            { id: 24, en: "Forecast", acronym: "", es: "Pronóstico / Proyección financiera", phonetic: "/fór-kast/", cat: "Finanzas", badge: "badge-finance",
+              def: "Estimación actualizada de ingresos, gastos y flujo de caja futuros basada en datos históricos y tendencias.",
+              exEn: "Finance updates the rolling cash forecast every Friday.", exEs: "Finanzas actualiza el pronóstico continuo de caja cada viernes." },
+
+            // 3. NÓMINA (Payroll) - 12 términos
+            { id: 25, en: "Gross Pay", acronym: "", es: "Salario bruto / Devengado total", phonetic: "/gros pei/", cat: "Nómina", badge: "badge-payroll",
+              def: "Remuneración total ganada por un empleado antes de aplicar impuestos, aportes y deducciones.",
+              exEn: "Gross pay includes base salary, bonuses, and approved overtime.", exEs: "El salario bruto incluye el sueldo base, bonos y horas extra aprobadas." },
+            { id: 26, en: "Net Pay", acronym: "", es: "Salario neto / Neto a pagar", phonetic: "/net pei/", cat: "Nómina", badge: "badge-payroll",
+              def: "Monto final que recibe el empleado en su cuenta bancaria después de todas las deducciones y retenciones.",
+              exEn: "Net pay will be deposited on the last business day of the month.", exEs: "El salario neto se depositará el último día hábil del mes." },
+            { id: 27, en: "Withholding Tax", acronym: "WHT", es: "Retención en la fuente / Impuesto retenido", phonetic: "/wiz-jól-ding taks/", cat: "Nómina", badge: "badge-payroll",
+              def: "Porcentaje del salario que el empleador descuenta y transfiere directamente a la autoridad fiscal.",
+              exEn: "Federal withholding tax must be remitted on time to avoid penalties.", exEs: "La retención de impuestos federales debe remitirse a tiempo para evitar multas." },
+            { id: 28, en: "Social Security Contributions", acronym: "", es: "Aportes a seguridad social", phonetic: "/sóu-shal se-kiú-ri-ti kon-tri-biú-shons/", cat: "Nómina", badge: "badge-payroll",
+              def: "Pagos obligatorios del empleador y empleado para salud, pensión y riesgos laborales.",
+              exEn: "Social security contributions are reconciled after each payroll run.", exEs: "Los aportes a seguridad social se concilian después de cada corrida de nómina." },
+            { id: 29, en: "Payslip / Pay Stub", acronym: "", es: "Colilla de pago / Recibo de nómina", phonetic: "/péi-slip / pei stab/", cat: "Nómina", badge: "badge-payroll",
+              def: "Documento entregado al empleado con el desglose de ingresos, deducciones y salario neto.",
+              exEn: "Employees can download their payslip from the HR portal.", exEs: "Los empleados pueden descargar su colilla de pago en el portal de RR. HH." },
+            { id: 30, en: "Severance Pay", acronym: "", es: "Indemnización / Liquidación laboral", phonetic: "/sé-ve-rans pei/", cat: "Nómina", badge: "badge-payroll",
+              def: "Compensación económica otorgada a un trabajador al terminar su contrato según la ley o acuerdo.",
+              exEn: "Accounting recorded the severance pay accrual for the restructuring.", exEs: "Contabilidad registró la provisión de liquidación laboral por la reestructuración." },
+            { id: 31, en: "Overtime", acronym: "OT", es: "Horas extra", phonetic: "/óu-ver-taim/", cat: "Nómina", badge: "badge-payroll",
+              def: "Tiempo trabajado por encima de la jornada laboral ordinaria, usualmente pagado con recargo.",
+              exEn: "All overtime hours require manager approval before Wednesday.", exEs: "Todas las horas extra requieren aprobación del gerente antes del miércoles." },
+            { id: 32, en: "Deductions", acronym: "", es: "Deducciones / Descuentos", phonetic: "/di-dák-shons/", cat: "Nómina", badge: "badge-payroll",
+              def: "Valores descontados del salario bruto, como impuestos, préstamos, embargos o seguro médico.",
+              exEn: "Please verify the voluntary deductions listed on the draft payroll.", exEs: "Por favor verifica las deducciones voluntarias en el borrador de nómina." },
+            { id: 33, en: "Fringe Benefits", acronym: "", es: "Beneficios adicionales / Prestaciones extralegales", phonetic: "/friny bé-ne-fits/", cat: "Nómina", badge: "badge-payroll",
+              def: "Compensaciones no salariales como seguro de vida, auxilio de transporte, alimentación o vehículo.",
+              exEn: "Fringe benefits help attract and retain top accounting talent.", exEs: "Los beneficios adicionales ayudan a atraer y retener talento contable." },
+            { id: 34, en: "Payroll Run", acronym: "", es: "Corrida / Liquidación de nómina", phonetic: "/péi-rol ran/", cat: "Nómina", badge: "badge-payroll",
+              def: "Proceso periódico en el sistema para calcular, revisar y ejecutar el pago de salarios de todo el personal.",
+              exEn: "The biweekly payroll run is scheduled for processing tomorrow morning.", exEs: "La corrida de nómina quincenal está programada para procesarse mañana en la mañana." },
+            { id: 35, en: "Direct Deposit", acronym: "", es: "Depósito directo / Pago por transferencia", phonetic: "/dai-rékt di-pó-zit/", cat: "Nómina", badge: "badge-payroll",
+              def: "Método electrónico para abonar el salario neto directamente en la cuenta bancaria de cada empleado.",
+              exEn: "Over 98% of our staff receive their salary via direct deposit.", exEs: "Más del 98% de nuestro personal recibe su salario por depósito directo." },
+            { id: 36, en: "Accrued Vacation", acronym: "", es: "Provisión de vacaciones / Vacaciones acumuladas", phonetic: "/a-krúd va-kéi-shon/", cat: "Nómina", badge: "badge-payroll",
+              def: "Pasivo laboral que refleja el valor de los días de vacaciones ganados por los empleados y aún no tomados.",
+              exEn: "HR sends the accrued vacation report at the end of every quarter.", exEs: "RR. HH. envía el reporte de provisión de vacaciones al cierre de cada trimestre." },
+
+            // 4. CONCILIACIONES (Reconciliations) - 10 términos
+            { id: 37, en: "Electronic Bank Statement", acronym: "EBS", es: "Extracto bancario electrónico", phonetic: "/i-lek-tró-nik bank stéit-ment/", cat: "Conciliaciones", badge: "badge-recon",
+              def: "Archivo digital enviado por el banco (ej. MT940, BAI2) para automatizar la conciliación en el ERP.",
+              exEn: "The daily EBS file was loaded into SAP using transaction FF_5.", exEs: "El archivo diario de extracto electrónico se cargó en SAP usando la transacción FF_5." },
+            { id: 38, en: "Outstanding Checks", acronym: "", es: "Cheques pendientes de cobro", phonetic: "/aut-stán-ding cheks/", cat: "Conciliaciones", badge: "badge-recon",
+              def: "Cheques emitidos y registrados en contabilidad que aún no han sido cobrados en el banco.",
+              exEn: "Outstanding checks account for the timing difference in the bank rec.", exEs: "Los cheques pendientes de cobro explican la diferencia temporal en la conciliación." },
+            { id: 39, en: "Deposits in Transit", acronym: "", es: "Depósitos / Consignaciones en tránsito", phonetic: "/di-pó-zits in trán-zit/", cat: "Conciliaciones", badge: "badge-recon",
+              def: "Ingresos ya contabilizados por la empresa que el banco todavía no refleja en el extracto al cierre.",
+              exEn: "Two deposits in transit from Friday cleared on Monday morning.", exEs: "Dos depósitos en tránsito del viernes se hicieron efectivos el lunes por la mañana." },
+            { id: 40, en: "Unreconciled Items", acronym: "", es: "Partidas sin conciliar", phonetic: "/an-ré-kon-saild ái-tems/", cat: "Conciliaciones", badge: "badge-recon",
+              def: "Movimientos que aparecen en el banco o en libros pero aún no tienen su contrapartida emparejada.",
+              exEn: "We must investigate all unreconciled items older than 30 days.", exEs: "Debemos investigar todas las partidas sin conciliar mayores a 30 días." },
+            { id: 41, en: "Clearing Account", acronym: "", es: "Cuenta puente / Cuenta de compensación", phonetic: "/klí-ring a-káunt/", cat: "Conciliaciones", badge: "badge-recon",
+              def: "Cuenta temporal utilizada para registrar movimientos en proceso antes de compensarlos contra la cuenta final.",
+              exEn: "The payroll clearing account should have a zero balance after payment.", exEs: "La cuenta puente de nómina debe quedar en saldo cero después del pago." },
+            { id: 42, en: "Cut-off Date", acronym: "", es: "Fecha de corte", phonetic: "/kat-of deit/", cat: "Conciliaciones", badge: "badge-recon",
+              def: "Fecha límite fijada para incluir transacciones dentro de un periodo contable o cierre mensual.",
+              exEn: "All vendor invoices must be submitted before the cut-off date.", exEs: "Todas las facturas de proveedores deben enviarse antes de la fecha de corte." },
+            { id: 43, en: "Variance Analysis", acronym: "", es: "Análisis de variaciones / diferencias", phonetic: "/vé-ri-ans a-ná-li-sis/", cat: "Conciliaciones", badge: "badge-recon",
+              def: "Revisión detallada de las causas que explican una diferencia entre dos saldos o reportes.",
+              exEn: "Please attach the variance analysis to the monthly reconciliation.", exEs: "Por favor adjunta el análisis de variaciones a la conciliación mensual." },
+            { id: 44, en: "Matching / Clearing", acronym: "", es: "Emparejamiento / Compensación", phonetic: "/má-ching / klí-ring/", cat: "Conciliaciones", badge: "badge-recon",
+              def: "Acción de cruzar y saldar débitos contra créditos correspondientes dentro de una cuenta.",
+              exEn: "Automatic clearing failed due to a missing payment reference.", exEs: "La compensación automática falló debido a una referencia de pago faltante." },
+            { id: 45, en: "Supporting Documentation", acronym: "", es: "Documentación de soporte / Soportes", phonetic: "/sa-pór-ting do-kiu-men-téi-shon/", cat: "Conciliaciones", badge: "badge-recon",
+              def: "Facturas, recibos, extractos o contratos que respaldan la validez de un registro o partida.",
+              exEn: "Auditors requested supporting documentation for this balance.", exEs: "Los auditores solicitaron la documentación de soporte de este saldo." },
+            { id: 46, en: "Suspense Account", acronym: "", es: "Cuenta transitoria / en suspenso", phonetic: "/sas-péns a-káunt/", cat: "Conciliaciones", badge: "badge-recon",
+              def: "Cuenta donde se alojan temporalmente transacciones no identificadas hasta determinar su clasificación.",
+              exEn: "The unidentified wire was parked in the suspense account.", exEs: "La transferencia no identificada se dejó en la cuenta en suspenso." },
+
+            // 5. TESORERÍA (Treasury) - 10 términos
+            { id: 47, en: "Treasury Management", acronym: "", es: "Gestión de tesorería", phonetic: "/tré-she-ri má-nay-ment/", cat: "Tesorería", badge: "badge-treasury",
+              def: "Administración estratégica del efectivo, inversiones, riesgos financieros y relaciones bancarias.",
+              exEn: "Treasury management ensures cash is available where it is needed.", exEs: "La gestión de tesorería asegura que el efectivo esté disponible donde se necesita." },
+            { id: 48, en: "Wire Transfer", acronym: "", es: "Transferencia bancaria / Giro electrónico", phonetic: "/wáir tráns-fer/", cat: "Tesorería", badge: "badge-treasury",
+              def: "Envío electrónico de fondos entre entidades bancarias, nacionales o internacionales.",
+              exEn: "Please confirm receipt of the international wire transfer.", exEs: "Por favor confirma la recepción de la transferencia bancaria internacional." },
+            { id: 49, en: "Bank Fee", acronym: "", es: "Comisión bancaria / Cargo bancario", phonetic: "/bank fi/", cat: "Tesorería", badge: "badge-treasury",
+              def: "Costo cobrado por el banco por servicios como transferencias, mantenimiento o manejo de cuenta.",
+              exEn: "Remember to book the $25 bank fee separately.", exEs: "Recuerda contabilizar la comisión bancaria de 25 dólares por separado." },
+            { id: 50, en: "Petty Cash", acronym: "", es: "Caja menor / Caja chica", phonetic: "/pé-ti kash/", cat: "Tesorería", badge: "badge-treasury",
+              def: "Fondo pequeño de dinero en efectivo destinado a gastos menores e imprevistos de operación.",
+              exEn: "The petty cash fund is replenished at the end of every month.", exEs: "El fondo de caja menor se reembolsa al final de cada mes." },
+            { id: 51, en: "Liquidity Buffer", acronym: "", es: "Colchón de liquidez", phonetic: "/li-kuí-di-ti bá-fer/", cat: "Tesorería", badge: "badge-treasury",
+              def: "Reserva adicional de efectivo o activos líquidos para absorber imprevistos financieros.",
+              exEn: "We keep a three-month liquidity buffer in short-term deposits.", exEs: "Mantenemos un colchón de liquidez de tres meses en depósitos a corto plazo." },
+            { id: 52, en: "Foreign Exchange", acronym: "FX", es: "Cambio de divisas / Tipo de cambio", phonetic: "/fó-rin eks-chéiny/", cat: "Tesorería", badge: "badge-treasury",
+              def: "Conversión de una moneda a otra y la gestión del riesgo por variaciones en la tasa de cambio.",
+              exEn: "FX fluctuations impacted our USD-denominated payables.", exEs: "Las fluctuaciones del tipo de cambio impactaron nuestras cuentas por pagar en USD." },
+            { id: 53, en: "Cash Pooling", acronym: "", es: "Concentración / Centralización de tesorería", phonetic: "/kash pú-ling/", cat: "Tesorería", badge: "badge-treasury",
+              def: "Estructura que agrupa los saldos bancarios de varias filiales para optimizar liquidez e intereses.",
+              exEn: "Regional cash pooling reduced our short-term borrowing needs.", exEs: "La centralización regional de tesorería redujo nuestras necesidades de crédito a corto plazo." },
+            { id: 54, en: "Maturity Date", acronym: "", es: "Fecha de vencimiento", phonetic: "/ma-tiú-ri-ti deit/", cat: "Tesorería", badge: "badge-treasury",
+              def: "Fecha en la que vence un instrumento financiero, inversión, certificado o préstamo.",
+              exEn: "The term deposit reaches its maturity date on June 30th.", exEs: "El depósito a plazo alcanza su fecha de vencimiento el 30 de junio." },
+            { id: 55, en: "Credit Line", acronym: "", es: "Línea de crédito / Cupo de crédito", phonetic: "/kré-dit lain/", cat: "Tesorería", badge: "badge-treasury",
+              def: "Límite máximo de financiamiento que un banco pone a disposición de la empresa para uso flexible.",
+              exEn: "We still have $2M available on our revolving credit line.", exEs: "Aún tenemos 2 millones disponibles en nuestra línea de crédito rotativa." },
+            { id: 56, en: "Payment Run", acronym: "", es: "Propuesta / Corrida de pagos", phonetic: "/péi-ment ran/", cat: "Tesorería", badge: "badge-treasury",
+              def: "Proceso masivo en el ERP (ej. F110) para seleccionar facturas vencidas y generar pagos a proveedores.",
+              exEn: "The weekly payment run will be executed on Thursday afternoon.", exEs: "La corrida semanal de pagos se ejecutará el jueves por la tarde." },
+
+            // 6. CUENTAS POR COBRAR (Accounts Receivable - AR) - 12 términos
+            { id: 57, en: "Invoice", acronym: "", es: "Factura", phonetic: "/ín-vois/", cat: "Cuentas por Cobrar", badge: "badge-ar",
+              def: "Documento comercial que detalla los productos o servicios vendidos y el monto adeudado por el cliente.",
+              exEn: "Invoice #4509 is due within 30 days of issuance.", exEs: "La factura #4509 vence dentro de los 30 días posteriores a su emisión." },
+            { id: 58, en: "Aging Report", acronym: "", es: "Reporte de antigüedad de saldos / Edades de cartera", phonetic: "/éi-ying ri-pórt/", cat: "Cuentas por Cobrar", badge: "badge-ar",
+              def: "Informe que clasifica las cuentas por cobrar según los días de vencimiento (0-30, 31-60, 61-90+).",
+              exEn: "Let's review the AR aging report during Monday's meeting.", exEs: "Revisemos el reporte de antigüedad de cartera en la reunión del lunes." },
+            { id: 59, en: "Bad Debt", acronym: "", es: "Deuda incobrable / Cartera castigada", phonetic: "/bad det/", cat: "Cuentas por Cobrar", badge: "badge-ar",
+              def: "Saldo de un cliente que se considera imposible de recuperar y representa una pérdida.",
+              exEn: "After the client filed for bankruptcy, the balance became bad debt.", exEs: "Después de que el cliente se declaró en quiebra, el saldo pasó a ser deuda incobrable." },
+            { id: 60, en: "Allowance for Doubtful Accounts", acronym: "", es: "Provisión para cuentas de dudoso recaudo", phonetic: "/a-láu-ans for dáut-ful a-káunts/", cat: "Cuentas por Cobrar", badge: "badge-ar",
+              def: "Estimación contable que reduce el valor neto de las cuentas por cobrar por posibles impagos futuros.",
+              exEn: "We increased the allowance for doubtful accounts by $15,000.", exEs: "Aumentamos la provisión para cuentas de dudoso recaudo en 15.000 dólares." },
+            { id: 61, en: "Credit Memo", acronym: "CM", es: "Nota crédito", phonetic: "/kré-dit mé-mou/", cat: "Cuentas por Cobrar", badge: "badge-ar",
+              def: "Documento que reduce el valor que un cliente debe pagar por devoluciones, descuentos o errores.",
+              exEn: "A credit memo was issued for the damaged items returned.", exEs: "Se emitió una nota crédito por los artículos dañados devueltos." },
+            { id: 62, en: "Debit Memo", acronym: "DM", es: "Nota débito", phonetic: "/dé-bit mé-mou/", cat: "Cuentas por Cobrar", badge: "badge-ar",
+              def: "Documento que incrementa el valor adeudado por un cliente debido a cargos adicionales o ajustes.",
+              exEn: "Billing sent a debit memo to cover the freight surcharge.", exEs: "Facturación envió una nota débito para cubrir el recargo de flete." },
+            { id: 63, en: "Dunning Notice", acronym: "", es: "Aviso de cobro / Recordatorio de pago", phonetic: "/dá-ning nóu-tis/", cat: "Cuentas por Cobrar", badge: "badge-ar",
+              def: "Comunicación formal enviada a un cliente para recordar o exigir el pago de una factura vencida.",
+              exEn: "The second dunning notice was emailed automatically today.", exEs: "El segundo aviso de cobro se envió automáticamente por correo hoy." },
+            { id: 64, en: "Collection", acronym: "", es: "Cobranza / Recaudo", phonetic: "/ko-lék-shon/", cat: "Cuentas por Cobrar", badge: "badge-ar",
+              def: "Gestión orientada a recuperar el dinero de las facturas emitidas a los clientes.",
+              exEn: "Strong collection follow-ups improved our cash position.", exEs: "Un seguimiento firme de cobranza mejoró nuestra posición de caja." },
+            { id: 65, en: "Past Due / Overdue", acronym: "", es: "Vencido / En mora", phonetic: "/past diu / óu-ver-diu/", cat: "Cuentas por Cobrar", badge: "badge-ar",
+              def: "Estado de una factura cuya fecha límite de pago ya pasó sin haber sido cancelada.",
+              exEn: "Three invoices are currently over 60 days past due.", exEs: "Tres facturas se encuentran actualmente con más de 60 días de mora." },
+            { id: 66, en: "Days Sales Outstanding", acronym: "DSO", es: "Días promedio de cobro / Rotación de cartera", phonetic: "/deis seils aut-stán-ding/", cat: "Cuentas por Cobrar", badge: "badge-ar",
+              def: "Indicador que mide el número promedio de días que tarda la empresa en cobrar una venta a crédito.",
+              exEn: "Our target is to reduce DSO from 45 days to 38 days.", exEs: "Nuestra meta es reducir el indicador DSO de 45 a 38 días." },
+            { id: 67, en: "Remittance Advice", acronym: "", es: "Comprobante / Detalle de pago enviado", phonetic: "/ri-mí-tans ad-váis/", cat: "Cuentas por Cobrar", badge: "badge-ar",
+              def: "Documento enviado por el cliente que indica exactamente qué facturas cubre su transferencia.",
+              exEn: "Please attach the remittance advice so we can apply the cash.", exEs: "Por favor adjunta el detalle de pago para poder aplicar el recaudo." },
+            { id: 68, en: "Write-off", acronym: "", es: "Castigo de cartera / Baja contable", phonetic: "/ráit-of/", cat: "Cuentas por Cobrar", badge: "badge-ar",
+              def: "Eliminación formal de un activo o cuenta por cobrar de los libros al confirmarse que es irrecuperable.",
+              exEn: "Any write-off above $5,000 requires CFO approval.", exEs: "Todo castigo de cartera superior a 5.000 dólares requiere aprobación del CFO." }
+        ];
+
+        const CATEGORIES = [
+            "Todos",
+            "Contabilidad",
+            "Finanzas",
+            "Nómina",
+            "Conciliaciones",
+            "Tesorería",
+            "Cuentas por Cobrar"
+        ];
+
+        /* =========================================
+           ESTADO DE LA APLICACIÓN
+           ========================================= */
+        let state = {
+            mode: "explorer",       // explorer | flashcards | quiz
+            view: "cards",          // cards | table
+            category: "Todos",
+            status: "all",          // all | pending | mastered
+            search: "",
+            speechRate: 1.0,
+            mastered: JSON.parse(localStorage.getItem("fin_vocab_mastered") || "[]"),
+            theme: localStorage.getItem("fin_vocab_theme") || "light",
+            fcIndex: 0,
+            fcList: [...VOCAB],
+            quizScore: 0,
+            quizAnswered: 0,
+            quizStreak: 0,
+            currentQuiz: null
+        };
+
+        /* =========================================
+           INICIALIZACIÓN Y TEMA
+           ========================================= */
+        function applyTheme() {
+            document.documentElement.setAttribute("data-theme", state.theme);
+            document.getElementById("themeIcon").textContent = state.theme === "dark" ? "☀️" : "🌙";
+            document.getElementById("themeText").textContent = state.theme === "dark" ? "Modo claro" : "Modo oscuro";
+        }
+        applyTheme();
+
+        document.getElementById("themeToggle").addEventListener("click", () => {
+            state.theme = state.theme === "light" ? "dark" : "light";
+            localStorage.setItem("fin_vocab_theme", state.theme);
+            applyTheme();
+        });
+
+        /* =========================================
+           AUDIO (WEB SPEECH API)
+           ========================================= */
+        function speakEnglish(text) {
+            if (!("speechSynthesis" in window)) {
+                showToast("⚠️ Tu navegador no soporta audio nativo.");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = "en-US";
+            utter.rate = state.speechRate;
+            window.speechSynthesis.speak(utter);
+        }
+
+        document.getElementById("speedNormal").addEventListener("click", () => {
+            state.speechRate = 1.0;
+            document.getElementById("speedNormal").classList.add("active");
+            document.getElementById("speedSlow").classList.remove("active");
+            showToast("🔊 Velocidad normal (1.0x)");
+        });
+
+        document.getElementById("speedSlow").addEventListener("click", () => {
+            state.speechRate = 0.7;
+            document.getElementById("speedSlow").classList.add("active");
+            document.getElementById("speedNormal").classList.remove("active");
+            showToast("🐢 Velocidad lenta (0.7x)");
+        });
+
+        /* =========================================
+           COPIAR AL PORTAPAPELES & TOAST
+           ========================================= */
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+        }
+
+        function copyText(text) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+                showToast(`📋 Copiado: "${text}"`);
+            } catch (e) {
+                showToast("⚠️ No se pudo copiar");
+            }
+            document.body.removeChild(ta);
+        }
+
+        /* =========================================
+           FILTRADO Y PROGRESO
+           ========================================= */
+        function getFilteredItems() {
+            const q = state.search.trim().toLowerCase();
+            return VOCAB.filter(item => {
+                const isMastered = state.mastered.includes(item.id);
+                const matchCat = state.category === "Todos" || item.cat === state.category;
+                const matchStatus =
+                    state.status === "all" ||
+                    (state.status === "mastered" && isMastered) ||
+                    (state.status === "pending" && !isMastered);
+                const matchSearch = !q ||
+                    item.en.toLowerCase().includes(q) ||
+                    item.es.toLowerCase().includes(q) ||
+                    (item.acronym && item.acronym.toLowerCase().includes(q)) ||
+                    item.def.toLowerCase().includes(q);
+                return matchCat && matchStatus && matchSearch;
+            });
+        }
+
+        function toggleMastered(id) {
+            const idx = state.mastered.indexOf(id);
+            if (idx > -1) {
+                state.mastered.splice(idx, 1);
+            } else {
+                state.mastered.push(id);
+                showToast("✓ ¡Término marcado como dominado!");
+            }
+            localStorage.setItem("fin_vocab_mastered", JSON.stringify(state.mastered));
+            updateKPIs();
+            renderExplorer();
+            renderFlashcard();
+        }
+
+        function updateKPIs() {
+            const total = VOCAB.length;
+            const mCount = state.mastered.length;
+            const pct = Math.round((mCount / total) * 100);
+            const filtered = getFilteredItems();
+
+            document.getElementById("kpiTotal").textContent = total;
+            document.getElementById("kpiMastered").textContent = mCount;
+            document.getElementById("kpiPercent").textContent = `${pct}%`;
+            document.getElementById("progressFill").style.width = `${pct}%`;
+            document.getElementById("kpiCategory").textContent = state.category;
+            document.getElementById("kpiShowing").textContent = `Mostrando ${filtered.length} de ${total}`;
+        }
+
+        function renderCategoryPills() {
+            const wrap = document.getElementById("categoryPills");
+            wrap.innerHTML = "";
+            CATEGORIES.forEach(cat => {
+                const count = cat === "Todos" ? VOCAB.length : VOCAB.filter(v => v.cat === cat).length;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `cat-pill ${state.category === cat ? "active" : ""}`;
+                btn.innerHTML = `${cat} <span class="pill-count">${count}</span>`;
+                btn.addEventListener("click", () => {
+                    state.category = cat;
+                    state.fcList = getFilteredItems();
+                    state.fcIndex = 0;
+                    renderCategoryPills();
+                    updateKPIs();
+                    renderExplorer();
+                    renderFlashcard();
+                });
+                wrap.appendChild(btn);
+            });
+        }
+
+        /* =========================================
+           MODO 1: EXPLORADOR (TARJETAS / TABLA)
+           ========================================= */
+        function renderExplorer() {
+            const items = getFilteredItems();
+            const cardsGrid = document.getElementById("cardsGrid");
+            const tableWrap = document.getElementById("tableWrap");
+            const tableBody = document.getElementById("tableBody");
+            const emptyState = document.getElementById("emptyState");
+
+            if (items.length === 0) {
+                cardsGrid.style.display = "none";
+                tableWrap.style.display = "none";
+                emptyState.style.display = "block";
+                return;
+            }
+
+            emptyState.style.display = "none";
+
+            if (state.view === "cards") {
+                tableWrap.style.display = "none";
+                cardsGrid.style.display = "grid";
+                cardsGrid.innerHTML = items.map(item => {
+                    const isMastered = state.mastered.includes(item.id);
+                    const safeEn = item.en.replace(/'/g, "\\'");
+                    const acro = item.acronym ? `<span class="acronym-tag">${item.acronym}</span>` : "";
+                    return `
+                        <article class="term-card ${isMastered ? "mastered" : ""}">
+                            <div>
+                                <div class="card-top">
+                                    <div>
+                                        <div class="card-term-en">${item.en}${acro}</div>
+                                        <div class="card-term-es">${item.es}</div>
+                                    </div>
+                                    <span class="badge ${item.badge}">${item.cat}</span>
+                                </div>
+                                <div class="phonetic">${item.phonetic}</div>
+                                <p class="card-def">${item.def}</p>
+                                <div class="example-box">
+                                    <div class="example-en">"${item.exEn}"</div>
+                                    <div class="example-es">${item.exEs}</div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <div class="btn-group-sm">
+                                    <button type="button" class="action-btn" onclick="speakEnglish('${safeEn}')" title="Escuchar">🔊 Audio</button>
+                                    <button type="button" class="action-btn" onclick="copyText('${safeEn}')" title="Copiar">📋</button>
+                                </div>
+                                <button type="button" class="master-btn ${isMastered ? "active" : ""}" onclick="toggleMastered(${item.id})">
+                                    ${isMastered ? "✓ Aprendido" : "○ Marcar"}
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+            } else {
+                cardsGrid.style.display = "none";
+                tableWrap.style.display = "block";
+                tableBody.innerHTML = items.map(item => {
+                    const isMastered = state.mastered.includes(item.id);
+                    const safeEn = item.en.replace(/'/g, "\\'");
+                    const acro = item.acronym ? ` <span class="acronym-tag">${item.acronym}</span>` : "";
+                    return `
+                        <tr>
+                            <td><strong style="color:var(--navy);">${item.en}</strong>${acro}<div class="phonetic" style="margin:2px 0 0;">${item.phonetic}</div></td>
+                            <td><strong style="color:var(--teal);">${item.es}</strong></td>
+                            <td><span class="badge ${item.badge}">${item.cat}</span></td>
+                            <td>${item.def}</td>
+                            <td style="white-space:nowrap;">
+                                <div class="btn-group-sm">
+                                    <button type="button" class="action-btn" onclick="speakEnglish('${safeEn}')">🔊</button>
+                                    <button type="button" class="action-btn" onclick="copyText('${safeEn}')">📋</button>
+                                    <button type="button" class="master-btn ${isMastered ? "active" : ""}" onclick="toggleMastered(${item.id})">${isMastered ? "✓" : "○"}</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+        }
+
+        /* =========================================
+           MODO 2: FLASHCARDS 3D
+           ========================================= */
+        const flipCard = document.getElementById("flipCard");
+
+        function renderFlashcard() {
+            const list = state.fcList.length > 0 ? state.fcList : VOCAB;
+            if (state.fcIndex >= list.length) state.fcIndex = 0;
+            if (state.fcIndex < 0) state.fcIndex = list.length - 1;
+
+            const item = list[state.fcIndex];
+            const isMastered = state.mastered.includes(item.id);
+
+            flipCard.classList.remove("flipped");
+            document.getElementById("fcCounter").textContent = `Tarjeta ${state.fcIndex + 1} de ${list.length}`;
+            const badgeEl = document.getElementById("fcCategoryBadge");
+            badgeEl.textContent = item.cat;
+            badgeEl.className = `badge ${item.badge}`;
+
+            document.getElementById("fcWordEn").innerHTML = item.en + (item.acronym ? `<span class="acronym-tag">${item.acronym}</span>` : "");
+            document.getElementById("fcPhonetic").textContent = item.phonetic;
+            document.getElementById("fcWordEs").textContent = item.es;
+            document.getElementById("fcDef").textContent = item.def;
+            document.getElementById("fcExEn").textContent = `"${item.exEn}"`;
+            document.getElementById("fcExEs").textContent = item.exEs;
+
+            const mBtn = document.getElementById("fcMasterBtn");
+            mBtn.textContent = isMastered ? "✓ Dominado" : "○ Marcar dominado";
+            mBtn.style.borderColor = isMastered ? "var(--success)" : "";
+            mBtn.style.color = isMastered ? "var(--success)" : "";
+        }
+
+        document.getElementById("flipContainer").addEventListener("click", (e) => {
+            if (e.target.closest("button")) return;
+            flipCard.classList.toggle("flipped");
+        });
+
+        document.getElementById("fcAudioFrontBtn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            const item = (state.fcList.length ? state.fcList : VOCAB)[state.fcIndex];
+            speakEnglish(item.en);
+        });
+
+        document.getElementById("fcAudioBackBtn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            const item = (state.fcList.length ? state.fcList : VOCAB)[state.fcIndex];
+            speakEnglish(item.en);
+        });
+
+        document.getElementById("fcPrevBtn").addEventListener("click", () => {
+            state.fcIndex--;
+            renderFlashcard();
+        });
+
+        document.getElementById("fcNextBtn").addEventListener("click", () => {
+            state.fcIndex++;
+            renderFlashcard();
+        });
+
+        document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+            state.fcList = [...(state.fcList.length ? state.fcList : VOCAB)].sort(() => Math.random() - 0.5);
+            state.fcIndex = 0;
+            renderFlashcard();
+            showToast("🔀 Tarjetas mezcladas");
+        });
+
+        document.getElementById("fcMasterBtn").addEventListener("click", () => {
+            const item = (state.fcList.length ? state.fcList : VOCAB)[state.fcIndex];
+            toggleMastered(item.id);
+        });
+
+        /* =========================================
+           MODO 3: MINI-QUIZ DINÁMICO
+           ========================================= */
+        function generateQuizQuestion() {
+            const pool = VOCAB;
+            const answer = pool[Math.floor(Math.random() * pool.length)];
+            const wrong = pool.filter(v => v.id !== answer.id).sort(() => Math.random() - 0.5).slice(0, 3);
+            const options = [answer, ...wrong].sort(() => Math.random() - 0.5);
+
+            // Tipos: 0 = EN->ES, 1 = ES->EN, 2 = Definición->EN
+            const qType = Math.floor(Math.random() * 3);
+            state.currentQuiz = { answer, options, qType };
+
+            const promptTypeEl = document.getElementById("quizPromptType");
+            const questionTextEl = document.getElementById("quizQuestionText");
+            const audioBtn = document.getElementById("quizAudioBtn");
+            const optsWrap = document.getElementById("quizOptions");
+            const feedback = document.getElementById("quizFeedback");
+            const nextBtn = document.getElementById("quizNextBtn");
+
+            feedback.className = "quiz-feedback";
+            feedback.innerHTML = "";
+            nextBtn.style.display = "none";
+
+            if (qType === 0) {
+                promptTypeEl.textContent = "Inglés → Español";
+                questionTextEl.innerHTML = `¿Cómo se traduce al español <span style="color:var(--navy);">"${answer.en}"</span>${answer.acronym ? ` (${answer.acronym})` : ""}?`;
+                audioBtn.style.display = "inline-flex";
+                audioBtn.onclick = () => speakEnglish(answer.en);
+            } else if (qType === 1) {
+                promptTypeEl.textContent = "Español → Inglés";
+                questionTextEl.innerHTML = `¿Cuál es el término en inglés para <span style="color:var(--teal);">"${answer.es}"</span>?`;
+                audioBtn.style.display = "none";
+            } else {
+                promptTypeEl.textContent = "Por definición";
+                questionTextEl.textContent = `¿Qué término corresponde a: "${answer.def}"?`;
+                audioBtn.style.display = "none";
+            }
+
+            optsWrap.innerHTML = "";
+            options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "quiz-option";
+                btn.textContent = qType === 0 ? opt.es : `${opt.en}${opt.acronym ? ` (${opt.acronym})` : ""}`;
+                btn.addEventListener("click", () => handleQuizAnswer(btn, opt));
+                optsWrap.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(clickedBtn, selected) {
+            const { answer, qType } = state.currentQuiz;
+            const allBtns = document.querySelectorAll(".quiz-option");
+            allBtns.forEach(b => b.disabled = true);
+
+            state.quizAnswered++;
+            const feedback = document.getElementById("quizFeedback");
+
+            if (selected.id === answer.id) {
+                clickedBtn.classList.add("correct");
+                state.quizScore++;
+                state.quizStreak++;
+                feedback.className = "quiz-feedback show ok";
+                feedback.innerHTML = `✅ <strong>¡Correcto!</strong> <strong>${answer.en}</strong> (${answer.es}): ${answer.def}`;
+            } else {
+                clickedBtn.classList.add("wrong");
+                state.quizStreak = 0;
+                const correctLabel = qType === 0 ? answer.es : `${answer.en}${answer.acronym ? ` (${answer.acronym})` : ""}`;
+                allBtns.forEach(b => {
+                    if (b.textContent === correctLabel) b.classList.add("correct");
+                });
+                feedback.className = "quiz-feedback show err";
+                feedback.innerHTML = `❌ <strong>No exactamente.</strong> La respuesta correcta era <strong>${answer.en}</strong> → <strong>${answer.es}</strong>. ${answer.def}`;
+            }
+
+            document.getElementById("quizScore").textContent = state.quizScore;
+            document.getElementById("quizAnswered").textContent = state.quizAnswered;
+            document.getElementById("quizStreak").textContent = state.quizStreak;
+            document.getElementById("quizNextBtn").style.display = "inline-flex";
+        }
+
+        document.getElementById("quizNextBtn").addEventListener("click", generateQuizQuestion);
+        document.getElementById("quizResetBtn").addEventListener("click", () => {
+            state.quizScore = 0;
+            state.quizAnswered = 0;
+            state.quizStreak = 0;
+            document.getElementById("quizScore").textContent = "0";
+            document.getElementById("quizAnswered").textContent = "0";
+            document.getElementById("quizStreak").textContent = "0";
+            generateQuizQuestion();
+            showToast("🔄 Quiz reiniciado");
+        });
+
+        /* =========================================
+           EVENTOS DE NAVEGACIÓN, BÚSQUEDA Y VISTA
+           ========================================= */
+        document.querySelectorAll(".mode-tab").forEach(tab => {
+            tab.addEventListener("click", () => {
+                document.querySelectorAll(".mode-tab").forEach(t => t.classList.remove("active"));
+                tab.classList.add("active");
+                state.mode = tab.dataset.mode;
+
+                document.querySelectorAll(".section-panel").forEach(s => s.classList.remove("active"));
+                const controlsPanel = document.getElementById("controlsPanel");
+                const viewSwitcher = document.getElementById("viewSwitcher");
+
+                if (state.mode === "explorer") {
+                    document.getElementById("sectionExplorer").classList.add("active");
+                    controlsPanel.style.display = "block";
+                    viewSwitcher.style.display = "inline-flex";
+                } else if (state.mode === "flashcards") {
+                    document.getElementById("sectionFlashcards").classList.add("active");
+                    controlsPanel.style.display = "block";
+                    viewSwitcher.style.display = "none";
+                    state.fcList = getFilteredItems();
+                    renderFlashcard();
+                } else {
+                    document.getElementById("sectionQuiz").classList.add("active");
+                    controlsPanel.style.display = "none";
+                    if (!state.currentQuiz) generateQuizQuestion();
+                }
+            });
+        });
+
+        const searchInput = document.getElementById("searchInput");
+        const clearSearch = document.getElementById("clearSearch");
+
+        searchInput.addEventListener("input", (e) => {
+            state.search = e.target.value;
+            clearSearch.style.display = state.search ? "flex" : "none";
+            state.fcList = getFilteredItems();
+            state.fcIndex = 0;
+            updateKPIs();
+            renderExplorer();
+            renderFlashcard();
+        });
+
+        clearSearch.addEventListener("click", () => {
+            state.search = "";
+            searchInput.value = "";
+            clearSearch.style.display = "none";
+            state.fcList = getFilteredItems();
+            updateKPIs();
+            renderExplorer();
+            renderFlashcard();
+        });
+
+        document.querySelectorAll(".status-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".status-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                state.status = btn.dataset.status;
+                state.fcList = getFilteredItems();
+                state.fcIndex = 0;
+                updateKPIs();
+                renderExplorer();
+                renderFlashcard();
+            });
+        });
+
+        document.getElementById("viewCardsBtn").addEventListener("click", () => {
+            state.view = "cards";
+            document.getElementById("viewCardsBtn").classList.add("active");
+            document.getElementById("viewTableBtn").classList.remove("active");
+            renderExplorer();
+        });
+
+        document.getElementById("viewTableBtn").addEventListener("click", () => {
+            state.view = "table";
+            document.getElementById("viewTableBtn").classList.add("active");
+            document.getElementById("viewCardsBtn").classList.remove("active");
+            renderExplorer();
+        });
+
+        /* =========================================
+           ARRANQUE INICIAL
+           ========================================= */
+        renderCategoryPills();
+        updateKPIs();
+        renderExplorer();
+        renderFlashcard();
+    </script>
+</body>
+</html>

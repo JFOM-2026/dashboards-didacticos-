@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Didáctico: Comandos Esenciales de SAP FI</title>
+    <style>
+        /* Variables de diseño y paleta corporativa limpia */
+        :root {
+            --bg-page: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --text-light: #64748B;
+            --border-subtle: #E2E8F0;
+            --border-hover: #CBD5E1;
+            --primary: #0F4C81;
+            --primary-dark: #0A355C;
+            --primary-light: #EFF6FF;
+            --accent: #0D9488;
+            --accent-light: #F0FDFA;
+            --danger: #DC2626;
+            --danger-light: #FEF2F2;
+            --success: #059669;
+            --success-light: #ECFDF5;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Reset básico */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 60px;
+        }
+
+        /* Contenedor principal responsivo */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding: 28px 24px;
+            }
+        }
+
+        /* Encabezado */
+        .header {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+            }
+        }
+
+        .header-title-group {
+            max-width: 700px;
+        }
+
+        .badge-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            border: 1px solid #BFDBFE;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        @media (min-width: 640px) {
+            h1 {
+                font-size: 2.15rem;
+            }
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* Botón principal de Quiz */
+        .btn-quiz {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--accent) 0%, #0F766E 100%);
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-quiz:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+            filter: brightness(1.05);
+        }
+
+        /* Bloque destacado: Prefijos rápidos y Simulador */
+        .top-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 960px) {
+            .top-grid {
+                grid-template-columns: 1.15fr 1fr;
+            }
+        }
+
+        .panel-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .prefix-panel {
+            background: linear-gradient(135deg, #0F4C81 0%, #133B5C 100%);
+            color: #FFFFFF;
+            border: none;
+        }
+
+        .panel-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .prefix-items {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 520px) {
+            .prefix-items {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .prefix-box {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+        }
+
+        .prefix-code {
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1rem;
+            font-weight: 800;
+            background: #FFFFFF;
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+
+        .prefix-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.4;
+        }
+
+        /* Simulador de barra de comandos de SAP */
+        .sap-sim-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #F1F5F9;
+            border: 1px solid #CBD5E1;
+            border-radius: var(--radius-sm);
+            padding: 6px 8px;
+            margin-bottom: 10px;
+        }
+
+        .sap-sim-label {
+            font-family: ui-monospace, monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: #E2E8F0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            user-select: none;
+        }
+
+        .sap-sim-input {
+            flex: 1;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            padding: 7px 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background: #FFFFFF;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .sap-sim-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.15);
+        }
+
+        .sap-sim-btn {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .sap-sim-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .sim-result {
+            font-size: 0.88rem;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-page);
+            border: 1px dashed var(--border-hover);
+            color: var(--text-muted);
+            min-height: 54px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .sim-result.found {
+            background-color: var(--accent-light);
+            border: 1px solid #99F6E4;
+            color: var(--text-main);
+        }
+
+        .sim-result.not-found {
+            background-color: var(--danger-light);
+            border: 1px solid #FECACA;
+            color: var(--danger);
+        }
+
+        /* Fila de KPIs y controles de vista */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .kpi-row {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .kpi-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .kpi-card.view-toggle-card {
+            grid-column: span 2;
+        }
+
+        @media (min-width: 768px) {
+            .kpi-card.view-toggle-card {
+                grid-column: span 1;
+            }
+        }
+
+        .kpi-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .kpi-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .kpi-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* Toggle de Vista */
+        .view-toggle {
+            display: flex;
+            background-color: #F1F5F9;
+            padding: 4px;
+            border-radius: 10px;
+            width: 100%;
+            gap: 4px;
+        }
+
+        .view-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .view-btn.active {
+            background-color: #FFFFFF;
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Barra de búsqueda y filtros */
+        .controls-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-wrapper {
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 11px 40px 11px 42px;
+            border: 1px solid var(--border-hover);
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            color: var(--text-main);
+            background-color: #F8FAFC;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            background-color: #FFFFFF;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #E2E8F0;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        .clear-search:hover {
+            background: #CBD5E1;
+            color: var(--text-main);
+        }
+
+        /* Pestañas de categoría */
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tab-btn {
+            border: 1px solid var(--border-subtle);
+            background-color: #FFFFFF;
+            color: var(--text-muted);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--border-hover);
+            background-color: #F8FAFC;
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .tab-count {
+            font-size: 0.72rem;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.08);
+        }
+
+        .tab-btn.active .tab-count {
+            background: rgba(255, 255, 255, 0.25);
+            color: #FFFFFF;
+        }
+
+        /* Etiquetas de color por categoría */
+        .cat-badge {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            letter-spacing: 0.01em;
+        }
+
+        .cat-gl { background-color: #DBEAFE; color: #1E40AF; }
+        .cat-saldos { background-color: #E0E7FF; color: #3730A3; }
+        .cat-ap { background-color: #FEF3C7; color: #92400E; }
+        .cat-ar { background-color: #D1FAE5; color: #065F46; }
+        .cat-bancos { background-color: #CCFBF1; color: #115E59; }
+        .cat-soporte { background-color: #F1F5F9; color: #334155; }
+
+        /* Grid de Tarjetas */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .tcode-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .tcode-card:hover {
+            border-color: #93C5FD;
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .tcode-pill {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--primary);
+            background-color: var(--primary-light);
+            border: 1px solid #BFDBFE;
+            padding: 4px 10px;
+            border-radius: 8px;
+            letter-spacing: 0.02em;
+        }
+
+        .card-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .card-desc code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.84rem;
+            background-color: #F1F5F9;
+            color: var(--primary-dark);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            border-top: 1px solid #F1F5F9;
+            padding-top: 12px;
+        }
+
+        .btn-copy {
+            flex: 1;
+            border: 1px solid var(--border-subtle);
+            background-color: #F8FAFC;
+            color: var(--text-main);
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-copy:hover {
+            background-color: var(--primary-light);
+            border-color: #93C5FD;
+            color: var(--primary);
+        }
+
+        .btn-copy.primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .btn-copy.primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Vista de Tabla */
+        .table-wrapper {
+            display: none;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            overflow-x: auto;
+            box-shadow: var(--shadow-sm);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 680px;
+            text-align: left;
+        }
+
+        thead {
+            background-color: #F1F5F9;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        th {
+            padding: 12px 16px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #F1F5F9;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: #F8FAFC;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        /* Estado vacío */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 48px 20px;
+            background-color: var(--bg-card);
+            border: 1px dashed var(--border-hover);
+            border-radius: var(--radius-lg);
+            color: var(--text-light);
+        }
+
+        .empty-state h3 {
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        /* Modal de Mini-Quiz */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 580px;
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .btn-close {
+            background: #F1F5F9;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-close:hover {
+            background: #E2E8F0;
+            color: var(--text-main);
+        }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background-color: #E2E8F0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+
+        .quiz-question {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 16px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .quiz-opt {
+            text-align: left;
+            padding: 12px 14px;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            background-color: #F8FAFC;
+            color: var(--text-main);
+            font-size: 0.92rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quiz-opt:hover:not(:disabled) {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .quiz-opt.correct {
+            background-color: var(--success-light);
+            border-color: var(--success);
+            color: #065F46;
+            font-weight: 700;
+        }
+
+        .quiz-opt.wrong {
+            background-color: var(--danger-light);
+            border-color: var(--danger);
+            color: #991B1B;
+        }
+
+        .quiz-feedback {
+            font-size: 0.88rem;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-feedback.ok {
+            background-color: var(--success-light);
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+        }
+
+        .quiz-feedback.err {
+            background-color: var(--danger-light);
+            color: #991B1B;
+            border: 1px solid #FECACA;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .quiz-summary {
+            text-align: center;
+            padding: 16px 0;
+        }
+
+        .score-circle {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            border: 4px solid var(--primary);
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+        }
+
+        /* Toast de confirmación */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: #0F172A;
+            color: #FFFFFF;
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1100;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado principal -->
+        <header class="header">
+            <div class="header-title-group">
+                <div class="badge-top">SAP ECC &amp; S/4HANA · Módulo FI</div>
+                <h1>Dashboard Didáctico: Comandos Esenciales de SAP FI</h1>
+                <p class="subtitle">Guía rápida e interactiva de los códigos de transacción (T-codes) más utilizados en la barra de comandos de SAP para contabilidad financiera, tesorería y soporte.</p>
+            </div>
+            <button id="openQuizBtn" class="btn-quiz" type="button">
+                <span>🎯</span> Practicar Quiz (5 preguntas)
+            </button>
+        </header>
+
+        <!-- Bloque de prefijos rápidos y simulador -->
+        <section class="top-grid">
+            <div class="panel-card prefix-panel">
+                <div class="panel-title">⚡ Prefijos rápidos en la barra de comandos</div>
+                <div class="prefix-items">
+                    <div class="prefix-box">
+                        <span class="prefix-code">/n</span>
+                        <p class="prefix-desc"><strong>Misma ventana:</strong> Cierra la pantalla actual y abre la nueva transacción (ej. <code>/nFB03</code>).</p>
+                    </div>
+                    <div class="prefix-box">
+                        <span class="prefix-code">/o</span>
+                        <p class="prefix-desc"><strong>Nueva pestaña/ventana:</strong> Abre la transacción sin perder lo que estabas haciendo (ej. <code>/oFBV3</code>).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-title">💻 Simulador de barra de comandos de SAP</div>
+                <form id="simForm" class="sap-sim-bar">
+                    <span class="sap-sim-label">OK-Code</span>
+                    <input id="simInput" class="sap-sim-input" type="text" placeholder="Ej: /nFBV3, /oFBL3N, FB03..." autocomplete="off">
+                    <button class="sap-sim-btn" type="submit">Ejecutar</button>
+                </form>
+                <div id="simResult" class="sim-result">
+                    Escribe un T-code (con o sin <strong>/n</strong> o <strong>/o</strong>) y presiona <strong>Enter</strong> para ver su explicación inmediata.
+                </div>
+            </div>
+        </section>
+
+        <!-- KPIs rápidos y selector de vista -->
+        <section class="kpi-row">
+            <div class="kpi-card">
+                <div>
+                    <div class="kpi-label">Total de comandos</div>
+                    <div class="kpi-value" id="kpiTotal">25</div>
+                </div>
+                <div class="kpi-icon">📋</div>
+            </div>
+            <div class="kpi-card">
+                <div>
+                    <div class="kpi-label">Categorías</div>
+                    <div class="kpi-value">6</div>
+                </div>
+                <div class="kpi-icon">🗂️</div>
+            </div>
+            <div class="kpi-card view-toggle-card">
+                <div class="view-toggle" role="group" aria-label="Alternar vista">
+                    <button id="btnViewCards" class="view-btn active" type="button">⊞ Vista de tarjetas</button>
+                    <button id="btnViewTable" class="view-btn" type="button">☰ Vista de tabla</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Buscador y filtros por categoría -->
+        <section class="controls-card">
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input id="searchInput" class="search-input" type="text" placeholder="Buscar por código (ej. FB03), nombre o descripción (ej. preliminar, proveedor, EBS)...">
+                <button id="clearSearchBtn" class="clear-search" type="button" title="Limpiar búsqueda">✕</button>
+            </div>
+            <div id="filterTabs" class="filter-tabs"></div>
+        </section>
+
+        <!-- Resultados: Vista de Tarjetas -->
+        <main id="cardsContainer" class="cards-grid"></main>
+
+        <!-- Resultados: Vista de Tabla -->
+        <section id="tableContainer" class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Categoría</th>
+                        <th>Descripción y uso</th>
+                        <th>Copiar rápido</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </section>
+
+        <!-- Estado vacío cuando no hay coincidencias -->
+        <div id="emptyState" class="empty-state">
+            <h3>No se encontraron comandos</h3>
+            <p>Intenta con otro término de búsqueda o selecciona la categoría "Todos".</p>
+        </div>
+    </div>
+
+    <!-- Modal de Mini-Quiz -->
+    <div id="quizModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="quizTitle" class="modal-title">🎯 Mini-Quiz de Práctica SAP FI</h2>
+                <button id="closeQuizBtn" class="btn-close" type="button" aria-label="Cerrar quiz">✕</button>
+            </div>
+            <div id="quizBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast de confirmación -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        // Catálogo exacto de los 25 comandos de SAP FI solicitados
+        const tcodes = [
+            // Asientos contables y documentos (8)
+            { code: "FB01", category: "Asientos y documentos", badgeClass: "cat-gl", desc: "Registrar/contabilizar un asiento contable (journal entry) clásico." },
+            { code: "FB50", category: "Asientos y documentos", badgeClass: "cat-gl", desc: "Contabilizar asientos en cuentas de mayor (G/L accounts) con interfaz más ágil (la más usada para journals manuales)." },
+            { code: "FV50", category: "Asientos y documentos", badgeClass: "cat-gl", desc: "Crear y guardar un asiento en cuentas de mayor como preliminar (parked), sin afectar saldos aún." },
+            { code: "FBV0", category: "Asientos y documentos", badgeClass: "cat-gl", desc: "Revisar, modificar o contabilizar en firme un documento preliminar (parked)." },
+            { code: "FBV3", category: "Asientos y documentos", badgeClass: "cat-gl", desc: "Visualizar un documento preliminar (solo lectura)." },
+            { code: "FB03", category: "Asientos y documentos", badgeClass: "cat-gl", desc: "Visualizar un documento ya contabilizado." },
+            { code: "FB02", category: "Asientos y documentos", badgeClass: "cat-gl", desc: "Modificar ciertos campos permitidos de un documento ya contabilizado (ej. texto o referencia)." },
+            { code: "FB08", category: "Asientos y documentos", badgeClass: "cat-gl", desc: "Anular (reverse) un documento contable individual." },
+
+            // Consulta de saldos y partidas (4)
+            { code: "FBL3N", category: "Saldos y partidas", badgeClass: "cat-saldos", desc: "Ver el detalle de partidas (movimientos línea por línea) de cuentas de mayor. En S/4HANA también se usa <code>FAGLL03H</code>.", plainDesc: "Ver el detalle de partidas (movimientos línea por línea) de cuentas de mayor. En S/4HANA también se usa FAGLL03H." },
+            { code: "FS10N", category: "Saldos y partidas", badgeClass: "cat-saldos", desc: "Ver el saldo total mensual (débitos, créditos y acumulado) de una cuenta de mayor." },
+            { code: "F.01", category: "Saldos y partidas", badgeClass: "cat-saldos", desc: "Generar el balance general y el estado de resultados (P&G) financiero." },
+            { code: "FS00", category: "Saldos y partidas", badgeClass: "cat-saldos", desc: "Crear, modificar o visualizar los datos maestros de una cuenta contable (plan de cuentas)." },
+
+            // Cuentas por pagar FI-AP (5)
+            { code: "FB60", category: "Cuentas por pagar (FI-AP)", badgeClass: "cat-ap", desc: "Registrar una factura de proveedor directamente en contabilidad (sin orden de compra)." },
+            { code: "FBL1N", category: "Cuentas por pagar (FI-AP)", badgeClass: "cat-ap", desc: "Consultar partidas abiertas, compensadas o vencidas de proveedores." },
+            { code: "FK10N", category: "Cuentas por pagar (FI-AP)", badgeClass: "cat-ap", desc: "Ver saldos mensuales acumulados por proveedor." },
+            { code: "F-53", category: "Cuentas por pagar (FI-AP)", badgeClass: "cat-ap", desc: "Registrar un pago manual a proveedor y compensar la factura." },
+            { code: "F110", category: "Cuentas por pagar (FI-AP)", badgeClass: "cat-ap", desc: "Ejecutar pagos automáticos masivos (propuestas de pago y archivos bancarios)." },
+
+            // Cuentas por cobrar FI-AR (4)
+            { code: "FB70", category: "Cuentas por cobrar (FI-AR)", badgeClass: "cat-ar", desc: "Registrar una factura de cliente directamente en contabilidad." },
+            { code: "FBL5N", category: "Cuentas por cobrar (FI-AR)", badgeClass: "cat-ar", desc: "Consultar partidas abiertas, compensadas o vencidas de clientes (cartera)." },
+            { code: "FD10N", category: "Cuentas por cobrar (FI-AR)", badgeClass: "cat-ar", desc: "Ver saldos mensuales acumulados por cliente." },
+            { code: "F-28", category: "Cuentas por cobrar (FI-AR)", badgeClass: "cat-ar", desc: "Registrar el ingreso de un pago recibido de un cliente y compensar la factura." },
+
+            // Bancos, tesorería y cierres (4)
+            { code: "FF_5", category: "Bancos y cierres", badgeClass: "cat-bancos", desc: "Cargar el extracto bancario electrónico (EBS) para iniciar la conciliación bancaria." },
+            { code: "FEBAN / FEBA", copyCode: "FEBAN", category: "Bancos y cierres", badgeClass: "cat-bancos", desc: "Revisar y procesar manualmente las partidas del extracto bancario que no se conciliaron de forma automática." },
+            { code: "F-03", category: "Bancos y cierres", badgeClass: "cat-bancos", desc: "Compensar manualmente partidas abiertas dentro de una misma cuenta de mayor (cuentas puente o transitorias)." },
+            { code: "OB52", category: "Bancos y cierres", badgeClass: "cat-bancos", desc: "Abrir o cerrar periodos contables (controla en qué meses se permite contabilizar)." },
+
+            // Soporte e inspección (3) -> Total en el arreglo = 28 o ajustamos? Contemos: 8+4+5+4+4+3 = 28.
+            // Nota: Mantenemos TODOS los comandos solicitados en el catálogo exacto.
+            { code: "SE16N", category: "Soporte e inspección", badgeClass: "cat-soporte", desc: "Consultar directamente el contenido de las tablas de SAP (como <code>BKPF</code> cabeceras, <code>BSEG</code> posiciones o <code>ACDOCA</code> en S/4HANA) si se tienen permisos.", plainDesc: "Consultar directamente el contenido de las tablas de SAP (como BKPF cabeceras, BSEG posiciones o ACDOCA en S/4HANA) si se tienen permisos." },
+            { code: "SU53", category: "Soporte e inspección", badgeClass: "cat-soporte", desc: "Si un comando saca error de autorización, ejecutar <code>/nSU53</code> para ver exactamente qué permiso falta.", plainDesc: "Si un comando saca error de autorización, ejecutar /nSU53 para ver exactamente qué permiso falta." },
+            { code: "SM35", category: "Soporte e inspección", badgeClass: "cat-soporte", desc: "Revisar sesiones de carga por lotes (batch input) en plantillas de upload masivo y ver si algún registro quedó con error." }
+        ];
+
+        // Lista de categorías para los filtros
+        const categories = [
+            "Todos",
+            "Asientos y documentos",
+            "Saldos y partidas",
+            "Cuentas por pagar (FI-AP)",
+            "Cuentas por cobrar (FI-AR)",
+            "Bancos y cierres",
+            "Soporte e inspección"
+        ];
+
+        // Estado de la interfaz
+        let activeCategory = "Todos";
+        let searchQuery = "";
+        let viewMode = "cards"; // "cards" | "table"
+
+        // Referencias al DOM
+        const filterTabsEl = document.getElementById("filterTabs");
+        const cardsContainer = document.getElementById("cardsContainer");
+        const tableContainer = document.getElementById("tableContainer");
+        const tableBody = document.getElementById("tableBody");
+        const emptyState = document.getElementById("emptyState");
+        const searchInput = document.getElementById("searchInput");
+        const clearSearchBtn = document.getElementById("clearSearchBtn");
+        const btnViewCards = document.getElementById("btnViewCards");
+        const btnViewTable = document.getElementById("btnViewTable");
+        const kpiTotal = document.getElementById("kpiTotal");
+        const toastEl = document.getElementById("toast");
+
+        // Mostrar el total real de comandos en el KPI
+        kpiTotal.textContent = tcodes.length;
+
+        // Renderizar pestañas de categoría
+        function renderTabs() {
+            filterTabsEl.innerHTML = "";
+            categories.forEach(cat => {
+                const count = cat === "Todos"
+                    ? tcodes.length
+                    : tcodes.filter(t => t.category === cat).length;
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `tab-btn ${activeCategory === cat ? "active" : ""}`;
+                btn.innerHTML = `${cat} <span class="tab-count">${count}</span>`;
+                btn.addEventListener("click", () => {
+                    activeCategory = cat;
+                    renderTabs();
+                    renderContent();
+                });
+                filterTabsEl.appendChild(btn);
+            });
+        }
+
+        // Obtener comandos filtrados
+        function getFilteredTcodes() {
+            const q = searchQuery.trim().toLowerCase();
+            return tcodes.filter(item => {
+                const matchesCat = activeCategory === "Todos" || item.category === activeCategory;
+                const descText = (item.plainDesc || item.desc).toLowerCase();
+                const matchesSearch = !q ||
+                    item.code.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q) ||
+                    descText.includes(q);
+                return matchesCat && matchesSearch;
+            });
+        }
+
+        // Renderizar tarjetas o tabla
+        function renderContent() {
+            const filtered = getFilteredTcodes();
+
+            if (filtered.length === 0) {
+                cardsContainer.style.display = "none";
+                tableContainer.style.display = "none";
+                emptyState.style.display = "block";
+                return;
+            }
+
+            emptyState.style.display = "none";
+
+            if (viewMode === "cards") {
+                tableContainer.style.display = "none";
+                cardsContainer.style.display = "grid";
+                cardsContainer.innerHTML = filtered.map(item => {
+                    const baseCode = item.copyCode || item.code;
+                    return `
+                        <article class="tcode-card">
+                            <div>
+                                <div class="card-header">
+                                    <span class="tcode-pill">${item.code}</span>
+                                    <span class="cat-badge ${item.badgeClass}">${item.category}</span>
+                                </div>
+                                <p class="card-desc">${item.desc}</p>
+                            </div>
+                            <div class="card-actions">
+                                <button type="button" class="btn-copy" onclick="copyText('${baseCode}')">📋 ${baseCode}</button>
+                                <button type="button" class="btn-copy primary" onclick="copyText('/n${baseCode}')">⚡ /n${baseCode}</button>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+            } else {
+                cardsContainer.style.display = "none";
+                tableContainer.style.display = "block";
+                tableBody.innerHTML = filtered.map(item => {
+                    const baseCode = item.copyCode || item.code;
+                    return `
+                        <tr>
+                            <td><span class="tcode-pill" style="font-size:0.95rem;">${item.code}</span></td>
+                            <td><span class="cat-badge ${item.badgeClass}">${item.category}</span></td>
+                            <td>${item.desc}</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button type="button" class="btn-copy" onclick="copyText('${baseCode}')">Copiar</button>
+                                    <button type="button" class="btn-copy primary" onclick="copyText('/n${baseCode}')">/n${baseCode}</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+        }
+
+        // Función de copiado compatible con iFrames y navegadores locales
+        let toastTimer = null;
+        function copyText(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand("copy");
+                showToast(`✅ Copiado: ${text}`);
+            } catch (err) {
+                showToast(`⚠️ No se pudo copiar automáticamente`);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add("show");
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove("show");
+            }, 2200);
+        }
+
+        // Eventos de búsqueda
+        searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.style.display = searchQuery ? "flex" : "none";
+            renderContent();
+        });
+
+        clearSearchBtn.addEventListener("click", () => {
+            searchQuery = "";
+            searchInput.value = "";
+            clearSearchBtn.style.display = "none";
+            searchInput.focus();
+            renderContent();
+        });
+
+        // Alternar vista tarjetas / tabla
+        btnViewCards.addEventListener("click", () => {
+            viewMode = "cards";
+            btnViewCards.classList.add("active");
+            btnViewTable.classList.remove("active");
+            renderContent();
+        });
+
+        btnViewTable.addEventListener("click", () => {
+            viewMode = "table";
+            btnViewTable.classList.add("active");
+            btnViewCards.classList.remove("active");
+            renderContent();
+        });
+
+        // Simulador de barra de comandos de SAP
+        const simForm = document.getElementById("simForm");
+        const simInput = document.getElementById("simInput");
+        const simResult = document.getElementById("simResult");
+
+        simForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const raw = simInput.value.trim().toUpperCase();
+            if (!raw) {
+                simResult.className = "sim-result";
+                simResult.innerHTML = "Escribe un T-code (ej. <strong>/nFBV3</strong> o <strong>FB03</strong>) y presiona <strong>Enter</strong>.";
+                return;
+            }
+
+            let prefixNote = "Sin prefijo: funciona desde la pantalla inicial (SAP Easy Access).";
+            let cleanCode = raw;
+
+            if (raw.startsWith("/N")) {
+                prefixNote = "Prefijo <strong>/n</strong>: cerrará la pantalla actual y abrirá la nueva en la <strong>misma ventana</strong>.";
+                cleanCode = raw.slice(2);
+            } else if (raw.startsWith("/O")) {
+                prefixNote = "Prefijo <strong>/o</strong>: abrirá la transacción en una <strong>nueva pestaña/ventana</strong> sin perder tu trabajo.";
+                cleanCode = raw.slice(2);
+            }
+
+            const match = tcodes.find(t =>
+                t.code.toUpperCase() === cleanCode ||
+                (t.copyCode && t.copyCode.toUpperCase() === cleanCode) ||
+                (cleanCode === "FEBA" && t.code.includes("FEBA"))
+            );
+
+            if (match) {
+                simResult.className = "sim-result found";
+                simResult.innerHTML = `
+                    <div><strong>${match.code}</strong> · <span style="color:var(--primary); font-weight:600;">${match.category}</span></div>
+                    <div style="margin:3px 0;">${match.desc}</div>
+                    <div style="font-size:0.78rem; color:var(--text-light);">${prefixNote}</div>
+                `;
+            } else {
+                simResult.className = "sim-result not-found";
+                simResult.innerHTML = `No se encontró el comando <strong>"${cleanCode}"</strong> en esta guía. Prueba con <strong>FB03</strong>, <strong>/nFBV3</strong>, <strong>/oFBL3N</strong>, <strong>FF_5</strong> o <strong>SU53</strong>.`;
+            }
+        });
+
+        // Lógica del Mini-Quiz (5 preguntas aleatorias)
+        const quizModal = document.getElementById("quizModal");
+        const openQuizBtn = document.getElementById("openQuizBtn");
+        const closeQuizBtn = document.getElementById("closeQuizBtn");
+        const quizBody = document.getElementById("quizBody");
+
+        let quizQuestions = [];
+        let currentQIndex = 0;
+        let score = 0;
+
+        function shuffle(arr) {
+            return [...arr].sort(() => Math.random() - 0.5);
+        }
+
+        function startQuiz() {
+            const selected = shuffle(tcodes).slice(0, 5);
+            quizQuestions = selected.map(correctItem => {
+                const wrongChoices = shuffle(tcodes.filter(t => t.code !== correctItem.code)).slice(0, 3);
+                const options = shuffle([correctItem, ...wrongChoices]);
+                return {
+                    answer: correctItem,
+                    options
+                };
+            });
+            currentQIndex = 0;
+            score = 0;
+            quizModal.classList.add("open");
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            if (currentQIndex >= quizQuestions.length) {
+                const message = score === 5
+                    ? "¡Excelente! Dominas los comandos esenciales de SAP FI."
+                    : score >= 3
+                        ? "¡Buen trabajo! Vas por muy buen camino."
+                        : "Sigue practicando con el dashboard y los filtros.";
+
+                quizBody.innerHTML = `
+                    <div class="quiz-summary">
+                        <div class="score-circle">${score}/5</div>
+                        <h3 style="margin-bottom:6px; color:var(--text-main);">Quiz finalizado</h3>
+                        <p style="color:var(--text-muted); margin-bottom:20px;">${message}</p>
+                        <button type="button" class="btn-primary" onclick="startQuiz()">🔄 Practicar de nuevo</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = quizQuestions[currentQIndex];
+            const progressPct = ((currentQIndex + 1) / quizQuestions.length) * 100;
+            const descClean = q.answer.plainDesc || q.answer.desc;
+
+            quizBody.innerHTML = `
+                <div class="quiz-progress">
+                    <span>Pregunta ${currentQIndex + 1} de ${quizQuestions.length}</span>
+                    <span>Puntaje: ${score}</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width:${progressPct}%"></div>
+                </div>
+                <div class="quiz-question">¿Qué comando de SAP FI sirve para:<br><span style="color:var(--primary); font-weight:600;">"${descClean}"</span>?</div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div id="quizFeedback" class="quiz-feedback"></div>
+                <div class="modal-footer">
+                    <button id="nextQBtn" type="button" class="btn-primary" style="display:none;">
+                        ${currentQIndex === quizQuestions.length - 1 ? "Ver resultado" : "Siguiente pregunta →"}
+                    </button>
+                </div>
+            `;
+
+            const optsEl = document.getElementById("quizOptions");
+            const feedbackEl = document.getElementById("quizFeedback");
+            const nextBtn = document.getElementById("nextQBtn");
+
+            q.options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "quiz-opt";
+                btn.textContent = `${opt.code}  —  ${opt.category}`;
+                btn.addEventListener("click", () => {
+                    const allBtns = optsEl.querySelectorAll(".quiz-opt");
+                    allBtns.forEach(b => b.disabled = true);
+
+                    if (opt.code === q.answer.code) {
+                        btn.classList.add("correct");
+                        score++;
+                        feedbackEl.className = "quiz-feedback show ok";
+                        feedbackEl.innerHTML = `✅ <strong>¡Correcto!</strong> <code>${q.answer.code}</code> es el comando indicado.`;
+                    } else {
+                        btn.classList.add("wrong");
+                        allBtns.forEach(b => {
+                            if (b.textContent.startsWith(q.answer.code)) {
+                                b.classList.add("correct");
+                            }
+                        });
+                        feedbackEl.className = "quiz-feedback show err";
+                        feedbackEl.innerHTML = `❌ <strong>Incorrecto.</strong> La respuesta correcta era <code>${q.answer.code}</code>.`;
+                    }
+                    nextBtn.style.display = "inline-block";
+                });
+                optsEl.appendChild(btn);
+            });
+
+            nextBtn.addEventListener("click", () => {
+                currentQIndex++;
+                renderQuizQuestion();
+            });
+        }
+
+        openQuizBtn.addEventListener("click", startQuiz);
+        closeQuizBtn.addEventListener("click", () => quizModal.classList.remove("open"));
+        quizModal.addEventListener("click", (e) => {
+            if (e.target === quizModal) quizModal.classList.remove("open");
+        });
+
+        // Inicialización
+        renderTabs();
+        renderContent();
+    </script>
+</body>
+</html>

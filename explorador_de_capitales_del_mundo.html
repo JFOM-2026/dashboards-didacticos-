@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorador de Capitales del Mundo 🌍</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Tipografía amigable e infantil */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, #E0F2FE 0%, #F0FDF4 50%, #FEFCE8 100%);
+            min-height: 100vh;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-fun {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Animaciones suaves y divertidas */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        .animate-float {
+            animation: float 3.2s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            70% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes stampBounce {
+            0% { transform: scale(2.2) rotate(-20deg); opacity: 0; }
+            60% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+        }
+
+        .passport-stamp {
+            animation: stampBounce 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Confeti flotante */
+        .confetti-piece {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 3px;
+            animation: confettiFall 1.8s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(95vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Efecto de botón 3D tipo juguete */
+        .btn-toy {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.14);
+        }
+        .btn-toy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(0, 0, 0, 0.16);
+        }
+        .btn-toy:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
+        }
+
+        /* Sombras suaves para tarjetas */
+        .country-card {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .country-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 14px 24px -8px rgba(15, 23, 42, 0.18);
+        }
+
+        /* Bocadillo del narrador */
+        .speech-bubble {
+            position: relative;
+        }
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 24px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 12px solid #FFFFFF;
+        }
+        @media (max-width: 639px) {
+            .speech-bubble::before {
+                left: 50%;
+                top: -12px;
+                transform: translateX(-50%);
+                border-left: 10px solid transparent;
+                border-right: 10px solid transparent;
+                border-bottom: 12px solid #FFFFFF;
+                border-top: none;
+            }
+        }
+    </style>
+</head>
+<body class="pb-16">
+
+    <!-- ENCABEZADO PRINCIPAL -->
+    <header class="w-full max-w-6xl mx-auto px-4 pt-6 pb-4">
+        <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-4 sm:p-6 shadow-lg border-4 border-sky-200 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 text-center md:text-left">
+                <div class="text-5xl animate-float select-none">🌍</div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-sky-700 tracking-tight">
+                        Explorador de Capitales
+                    </h1>
+                    <p class="text-sm sm:text-base font-bold text-sky-500">
+                        ¡Viaja por el mundo, descubre banderas y colecciona sellos!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pasaporte y Botón de Quiz -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <div class="bg-amber-100 border-2 border-amber-300 rounded-2xl px-4 py-2 flex items-center gap-2 shadow-sm">
+                    <span class="text-2xl">🛂</span>
+                    <div class="leading-tight">
+                        <div class="text-[11px] uppercase tracking-wider font-extrabold text-amber-700">Pasaporte</div>
+                        <div class="text-base sm:text-lg font-fun font-bold text-amber-900">
+                            <span id="visited-count">0</span> / <span id="total-count">0</span> sellos
+                        </div>
+                    </div>
+                </div>
+
+                <button id="open-quiz-btn" class="btn-toy bg-gradient-to-r from-fuchsia-500 to-pink-500 text-white font-fun font-bold text-base sm:text-lg px-5 py-3 rounded-2xl flex items-center gap-2 cursor-pointer">
+                    <span>🎮</span> ¡Adivina la Capital!
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NARRADOR EXPLORADOR ("CAPI") -->
+    <section class="w-full max-w-6xl mx-auto px-4 mb-6">
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-sky-400 to-emerald-400 border-4 border-white shadow-xl flex items-center justify-center text-5xl sm:text-6xl shrink-0 animate-float select-none" aria-hidden="true">
+                🧭
+            </div>
+            <div class="speech-bubble bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-sky-100 flex-1 w-full">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-fun font-bold text-sky-700 text-sm uppercase tracking-wider">Capi, tu guía explorador dice:</span>
+                    <button id="speak-guide-btn" title="Escuchar a Capi" class="text-xs sm:text-sm font-bold bg-sky-100 hover:bg-sky-200 text-sky-700 px-3 py-1 rounded-full transition cursor-pointer">
+                        🔊 Escuchar
+                    </button>
+                </div>
+                <p id="guide-message" class="text-slate-700 font-bold text-base sm:text-lg leading-snug">
+                    ¡Hola, pequeño aventurero! Elige un continente aquí abajo para despegar en nuestro avión mágico y descubrir sus países, banderas y capitales.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SELECTOR DE CONTINENTES -->
+    <section class="w-full max-w-6xl mx-auto px-4 mb-6">
+        <h2 class="font-fun text-xl sm:text-2xl font-bold text-slate-700 mb-3 flex items-center gap-2">
+            <span>🗺️</span> 1. Elige tu destino:
+        </h2>
+        <div id="continents-bar" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <!-- Se genera dinámicamente con JS -->
+        </div>
+    </section>
+
+    <!-- BUSCADOR Y TÍTULO DE SECCIÓN -->
+    <section class="w-full max-w-6xl mx-auto px-4 mb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/80 rounded-2xl p-3 sm:p-4 border-2 border-slate-100 shadow-sm">
+            <h2 id="section-title" class="font-fun text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
+                <span>🌟</span> Todos los países del mundo
+            </h2>
+            <div class="relative w-full sm:w-72">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-lg">🔎</span>
+                <input
+                    id="search-input"
+                    type="text"
+                    placeholder="Buscar país o capital..."
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none font-bold text-slate-700 bg-sky-50/50"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- CUADRÍCULA DE PAÍSES -->
+    <main class="w-full max-w-6xl mx-auto px-4">
+        <div id="countries-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+            <!-- Tarjetas generadas dinámicamente -->
+        </div>
+        <div id="empty-state" class="hidden text-center py-12 bg-white rounded-3xl border-2 border-dashed border-slate-300 mt-4">
+            <div class="text-5xl mb-2">🔍</div>
+            <p class="font-fun text-xl font-bold text-slate-600">¡Vaya! No encontramos ese país.</p>
+            <p class="text-slate-500 font-semibold">Intenta con otro nombre o elige "Todos".</p>
+        </div>
+    </main>
+
+    <!-- MODAL INTERACTIVO DE PAÍS (BANDERA, CAPITAL, AUDIO Y SELLO) -->
+    <div id="country-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="animate-pop bg-white w-full max-w-md rounded-[2rem] shadow-2xl border-4 border-sky-300 overflow-hidden relative">
+            <!-- Botón Cerrar -->
+            <button id="close-country-modal" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-rose-100 text-slate-700 hover:text-rose-600 font-bold text-xl flex items-center justify-center shadow-md cursor-pointer transition">
+                ✕
+            </button>
+
+            <!-- Encabezado con bandera -->
+            <div id="modal-banner" class="bg-sky-100 p-6 flex flex-col items-center justify-center relative">
+                <div class="w-44 h-28 sm:w-52 sm:h-32 rounded-2xl overflow-hidden shadow-lg border-4 border-white bg-white flex items-center justify-center">
+                    <img id="modal-flag-img" src="" alt="Bandera" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('modal-flag-emoji').style.display='block';">
+                    <span id="modal-flag-emoji" class="hidden text-7xl"></span>
+                </div>
+                <div id="modal-continent-badge" class="mt-3 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white/90 text-sky-700 shadow-sm">
+                    América
+                </div>
+                <!-- Sello de Pasaporte si ya fue visitado -->
+                <div id="modal-stamp" class="hidden passport-stamp absolute top-4 left-4 border-4 border-emerald-500 text-emerald-600 font-fun font-bold text-xs uppercase px-2.5 py-1 rounded-xl bg-white/90 shadow-md">
+                    ✓ ¡Visitado!
+                </div>
+            </div>
+
+            <!-- Información principal -->
+            <div class="p-6 text-center">
+                <h3 id="modal-country-name" class="font-fun text-3xl font-bold text-slate-800 leading-tight">Colombia</h3>
+
+                <div class="my-4 bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                    <div class="text-xs font-extrabold uppercase tracking-widest text-amber-600 mb-1">Su capital es</div>
+                    <div id="modal-capital-name" class="font-fun text-3xl sm:text-4xl font-bold text-amber-700">Bogotá</div>
+                </div>
+
+                <!-- Dato curioso -->
+                <div class="bg-sky-50 border-2 border-sky-100 rounded-2xl p-3.5 text-left mb-5">
+                    <div class="font-fun font-bold text-sky-700 text-sm mb-1 flex items-center gap-1">
+                        <span>💡</span> ¿Sabías que...?
+                    </div>
+                    <p id="modal-fun-fact" class="text-slate-700 font-semibold text-sm sm:text-base leading-snug"></p>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button id="modal-speak-btn" class="btn-toy bg-sky-500 hover:bg-sky-600 text-white font-fun font-bold text-base py-3 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                        <span>🔊</span> Escuchar
+                    </button>
+                    <button id="modal-stamp-btn" class="btn-toy bg-emerald-500 hover:bg-emerald-600 text-white font-fun font-bold text-base py-3 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                        <span>⭐</span> ¡Marcar visitado!
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE MINI-JUEGO (QUIZ DE CAPITALES) -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm">
+        <div class="animate-pop bg-white w-full max-w-lg rounded-[2rem] shadow-2xl border-4 border-fuchsia-300 overflow-hidden relative">
+            <div class="bg-gradient-to-r from-fuchsia-500 to-pink-500 p-4 sm:p-5 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-fun text-xl sm:text-2xl font-bold flex items-center gap-2">
+                        <span>🎮</span> Adivina la Capital
+                    </h3>
+                    <p id="quiz-scope-label" class="text-xs sm:text-sm font-bold text-fuchsia-100">Continente: Todo el mundo</p>
+                </div>
+                <button id="close-quiz-modal" class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white font-bold text-xl flex items-center justify-center cursor-pointer transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Marcador del Quiz -->
+            <div class="bg-fuchsia-50 px-5 py-2.5 flex items-center justify-between border-b border-fuchsia-100">
+                <div class="font-fun font-bold text-fuchsia-700 text-base">
+                    ⭐ Puntos: <span id="quiz-score">0</span>
+                </div>
+                <div class="font-fun font-bold text-amber-600 text-base">
+                    🔥 Racha: <span id="quiz-streak">0</span>
+                </div>
+            </div>
+
+            <!-- Contenido de la pregunta -->
+            <div class="p-5 sm:p-6 text-center">
+                <div class="w-36 h-24 mx-auto rounded-2xl overflow-hidden shadow-md border-4 border-slate-100 bg-white flex items-center justify-center mb-3">
+                    <img id="quiz-flag-img" src="" alt="Bandera del país" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('quiz-flag-emoji').style.display='block';">
+                    <span id="quiz-flag-emoji" class="hidden text-6xl"></span>
+                </div>
+
+                <p class="text-slate-500 font-bold text-sm uppercase tracking-wider">¿Cuál es la capital de...</p>
+                <h4 id="quiz-country-name" class="font-fun text-3xl font-bold text-slate-800 mb-5">País</h4>
+
+                <!-- 4 Opciones -->
+                <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                    <!-- Botones de opciones -->
+                </div>
+
+                <!-- Mensaje de retroalimentación -->
+                <div id="quiz-feedback" class="hidden rounded-2xl p-3 font-fun font-bold text-base mb-4"></div>
+
+                <button id="quiz-next-btn" class="hidden w-full btn-toy bg-sky-500 hover:bg-sky-600 text-white font-fun font-bold text-lg py-3 rounded-2xl cursor-pointer">
+                    Siguiente pregunta ➡️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // DATOS DE CONTINENTES (COLORES, EMOJIS Y STORYTELLING)
+        // ============================================================
+        const continentsData = [
+            {
+                id: "Todos",
+                name: "Todo el mundo",
+                emoji: "🌎",
+                colorBtn: "bg-sky-500 border-sky-600 text-white",
+                colorInactive: "bg-white border-sky-200 text-sky-700 hover:bg-sky-50",
+                bannerBg: "bg-sky-100",
+                badgeText: "text-sky-700",
+                story: "¡Tenemos todo el planeta por explorar! Hay 95 países esperándote en esta lista. Haz clic en cualquier bandera para viajar al instante."
+            },
+            {
+                id: "América",
+                name: "América",
+                emoji: "🌎",
+                colorBtn: "bg-emerald-500 border-emerald-600 text-white",
+                colorInactive: "bg-white border-emerald-200 text-emerald-700 hover:bg-emerald-50",
+                bannerBg: "bg-emerald-100",
+                badgeText: "text-emerald-700",
+                story: "¡Bienvenidos a América! Desde el hielo del norte hasta los glaciares del sur, aquí viven llamas, tucanes, osos y está la selva más grande del planeta."
+            },
+            {
+                id: "Europa",
+                name: "Europa",
+                emoji: "🏰",
+                colorBtn: "bg-indigo-500 border-indigo-600 text-white",
+                colorInactive: "bg-white border-indigo-200 text-indigo-700 hover:bg-indigo-50",
+                bannerBg: "bg-indigo-100",
+                badgeText: "text-indigo-700",
+                story: "¡Hola desde Europa! Un continente lleno de castillos de cuento, trenes veloces, pizzas deliciosas, torres famosas y mucha historia."
+            },
+            {
+                id: "Asia",
+                name: "Asia",
+                emoji: "🐼",
+                colorBtn: "bg-rose-500 border-rose-600 text-white",
+                colorInactive: "bg-white border-rose-200 text-rose-700 hover:bg-rose-50",
+                bannerBg: "bg-rose-100",
+                badgeText: "text-rose-700",
+                story: "¡Qué aventura en Asia! Es el continente más grande de todos. Aquí encontrarás pandas gigantes, montañas altísimas y ciudades llenas de luces."
+            },
+            {
+                id: "África",
+                name: "África",
+                emoji: "🦁",
+                colorBtn: "bg-amber-500 border-amber-600 text-white",
+                colorInactive: "bg-white border-amber-200 text-amber-700 hover:bg-amber-50",
+                bannerBg: "bg-amber-100",
+                badgeText: "text-amber-700",
+                story: "¡Preparados para el safari en África! Aquí viven leones, jirafas y elefantes, además de pirámides milenarias y desiertos gigantes."
+            },
+            {
+                id: "Oceanía",
+                name: "Oceanía",
+                emoji: "🦘",
+                colorBtn: "bg-cyan-500 border-cyan-600 text-white",
+                colorInactive: "bg-white border-cyan-200 text-cyan-700 hover:bg-cyan-50",
+                bannerBg: "bg-cyan-100",
+                badgeText: "text-cyan-700",
+                story: "¡Saludos desde Oceanía! Un continente formado por islas preciosas en medio del océano, hogar de canguros, koalas y arrecifes de coral."
+            }
+        ];
+
+        // ============================================================
+        // BASE DE DATOS DE 95 PAÍSES CON CAPITAL, BANDERA Y DATO CURIOSO
+        // ============================================================
+        const countriesData = [
+            // AMÉRICA (22 países)
+            { name: "Colombia", capital: "Bogotá", continent: "América", code: "co", emoji: "🇨🇴", fact: "Tiene más tipos de aves y mariposas que casi cualquier otro país, ¡y un río que se ve de colores!" },
+            { name: "Argentina", capital: "Buenos Aires", continent: "América", code: "ar", emoji: "🇦🇷", fact: "Aquí se han encontrado fósiles de algunos de los dinosaurios más grandes que jamás caminaron en la Tierra." },
+            { name: "Brasil", capital: "Brasilia", continent: "América", code: "br", emoji: "🇧🇷", fact: "Es el hogar de la selva amazónica y le encanta el fútbol más que a nadie." },
+            { name: "México", capital: "Ciudad de México", continent: "América", code: "mx", emoji: "🇲🇽", fact: "¡Aquí se inventó el chocolate hace miles de años y viven ajolotes muy simpáticos!" },
+            { name: "Estados Unidos", capital: "Washington D. C.", continent: "América", code: "us", emoji: "🇺🇸", fact: "Su bandera tiene 50 estrellas, una por cada estado que forma el país." },
+            { name: "Canadá", capital: "Ottawa", continent: "América", code: "ca", emoji: "🇨🇦", fact: "Tiene la hoja de arce en su bandera y es famoso por su delicioso jarabe dulce." },
+            { name: "Perú", capital: "Lima", continent: "América", code: "pe", emoji: "🇵🇪", fact: "En lo alto de sus montañas está Machu Picchu, una ciudad antigua construida entre las nubes." },
+            { name: "Chile", capital: "Santiago", continent: "América", code: "cl", emoji: "🇨🇱", fact: "Es un país súper largo y delgado donde puedes encontrar desiertos, nieve y pingüinos." },
+            { name: "Ecuador", capital: "Quito", continent: "América", code: "ec", emoji: "🇪🇨", fact: "En las Islas Galápagos viven tortugas gigantes que pueden cumplir más de 100 años." },
+            { name: "Venezuela", capital: "Caracas", continent: "América", code: "ve", emoji: "🇻🇪", fact: "Tiene el Salto Ángel, ¡la cascada más alta de todo el planeta!" },
+            { name: "Bolivia", capital: "Sucre (y La Paz)", continent: "América", code: "bo", emoji: "🇧🇴", fact: "El Salar de Uyuni parece un espejo gigante del cielo cuando llueve." },
+            { name: "Uruguay", capital: "Montevideo", continent: "América", code: "uy", emoji: "🇺🇾", fact: "En su bandera hay un sol sonriente llamado el Sol de Mayo." },
+            { name: "Paraguay", capital: "Asunción", continent: "América", code: "py", emoji: "🇵🇾", fact: "Es el único país cuya bandera tiene un dibujo diferente por delante y por detrás." },
+            { name: "Panamá", capital: "Ciudad de Panamá", continent: "América", code: "pa", emoji: "🇵🇦", fact: "Tiene un canal gigante que permite a los barcos pasar de un océano a otro." },
+            { name: "Costa Rica", capital: "San José", continent: "América", code: "cr", emoji: "🇨🇷", fact: "Está lleno de perezosos tiernos, ranas de ojos rojos y bosques mágicos." },
+            { name: "Cuba", capital: "La Habana", continent: "América", code: "cu", emoji: "🇨🇺", fact: "Aquí vive el zunzuncito, el colibrí más pequeñito del mundo." },
+            { name: "República Dominicana", capital: "Santo Domingo", continent: "América", code: "do", emoji: "🇩🇴", fact: "Cada año viajan ballenas jorobadas a sus aguas tibias para tener a sus bebés." },
+            { name: "Guatemala", capital: "Ciudad de Guatemala", continent: "América", code: "gt", emoji: "🇬🇹", fact: "El quetzal, su ave nacional, tiene una cola larga y plumas de color esmeralda." },
+            { name: "Honduras", capital: "Tegucigalpa", continent: "América", code: "hn", emoji: "🇭🇳", fact: "La guacamaya roja es su ave nacional y vuela en grupos llenos de color." },
+            { name: "El Salvador", capital: "San Salvador", continent: "América", code: "sv", emoji: "🇸🇻", fact: "Es conocido como la Tierra de Volcanes porque tiene más de 20 volcanes." },
+            { name: "Nicaragua", capital: "Managua", continent: "América", code: "ni", emoji: "🇳🇮", fact: "Tiene un lago enorme donde hasta se pueden encontrar islas con volcanes." },
+            { name: "Jamaica", capital: "Kingston", continent: "América", code: "jm", emoji: "🇯🇲", fact: "Su bandera es la única del mundo que no tiene rojo, blanco ni azul." },
+
+            // EUROPA (22 países)
+            { name: "España", capital: "Madrid", continent: "Europa", code: "es", emoji: "🇪🇸", fact: "Aquí nació el idioma español y se come una paella deliciosa." },
+            { name: "Francia", capital: "París", continent: "Europa", code: "fr", emoji: "🇫🇷", fact: "La Torre Eiffel es tan alta que brilla con miles de luces por la noche." },
+            { name: "Italia", capital: "Roma", continent: "Europa", code: "it", emoji: "🇮🇹", fact: "En el mapa tiene forma de bota y aquí se inventaron la pizza y el helado gelato." },
+            { name: "Alemania", capital: "Berlín", continent: "Europa", code: "de", emoji: "🇩🇪", fact: "Tiene miles de castillos que parecen sacados de un cuento de hadas." },
+            { name: "Reino Unido", capital: "Londres", continent: "Europa", code: "gb", emoji: "🇬🇧", fact: "Es famoso por sus autobuses rojos de dos pisos y el reloj gigante Big Ben." },
+            { name: "Portugal", capital: "Lisboa", continent: "Europa", code: "pt", emoji: "🇵🇹", fact: "En su capital pasean tranvías amarillos muy antiguos por calles empinadas." },
+            { name: "Países Bajos", capital: "Ámsterdam", continent: "Europa", code: "nl", emoji: "🇳🇱", fact: "¡Hay más bicicletas que personas! También es famoso por sus tulipanes y molinos." },
+            { name: "Bélgica", capital: "Bruselas", continent: "Europa", code: "be", emoji: "🇧🇪", fact: "Es el país de los gofres (waffles), los chocolates y los Pitufos." },
+            { name: "Suiza", capital: "Berna", continent: "Europa", code: "ch", emoji: "🇨🇭", fact: "Su bandera es cuadrada y sus montañas son famosas por los trenes en la nieve." },
+            { name: "Grecia", capital: "Atenas", continent: "Europa", code: "gr", emoji: "🇬🇷", fact: "¡Aquí nacieron los Juegos Olímpicos hace casi tres mil años!" },
+            { name: "Suecia", capital: "Estocolmo", continent: "Europa", code: "se", emoji: "🇸🇪", fact: "En el norte del país puedes ver auroras boreales bailando en el cielo nocturno." },
+            { name: "Noruega", capital: "Oslo", continent: "Europa", code: "no", emoji: "🇳🇴", fact: "Es la tierra de los fiordos, los renos y antiguas leyendas vikingas." },
+            { name: "Finlandia", capital: "Helsinki", continent: "Europa", code: "fi", emoji: "🇫🇮", fact: "En la región de Laponia dicen que vive Papá Noel con sus renos." },
+            { name: "Dinamarca", capital: "Copenhague", continent: "Europa", code: "dk", emoji: "🇩🇰", fact: "¡Aquí se inventaron los famosos bloques de juguete LEGO!" },
+            { name: "Irlanda", capital: "Dublín", continent: "Europa", code: "ie", emoji: "🇮🇪", fact: "Le dicen la Isla Esmeralda porque sus campos son súper verdes." },
+            { name: "Austria", capital: "Viena", continent: "Europa", code: "at", emoji: "🇦🇹", fact: "Aquí vivieron grandes músicos clásicos como Mozart." },
+            { name: "Polonia", capital: "Varsovia", continent: "Europa", code: "pl", emoji: "🇵🇱", fact: "En sus bosques vive el bisonte europeo, un animal muy grande y fuerte." },
+            { name: "Rusia", capital: "Moscú", continent: "Europa", code: "ru", emoji: "🇷🇺", fact: "Es el país más grande del mundo y sus catedrales tienen cúpulas de colores." },
+            { name: "Ucrania", capital: "Kiev", continent: "Europa", code: "ua", emoji: "🇺🇦", fact: "Su bandera representa un cielo azul sobre enormes campos dorados de trigo." },
+            { name: "República Checa", capital: "Praga", continent: "Europa", code: "cz", emoji: "🇨🇿", fact: "Su capital tiene un reloj astronómico que funciona desde hace más de 600 años." },
+            { name: "Hungría", capital: "Budapest", continent: "Europa", code: "hu", emoji: "🇭🇺", fact: "Un profesor húngaro inventó el famoso Cubo de Rubik." },
+            { name: "Islandia", capital: "Reikiavik", continent: "Europa", code: "is", emoji: "🇮🇸", fact: "Es llamada la Tierra de Hielo y Fuego porque tiene glaciares y volcanes juntos." },
+
+            // ASIA (20 países)
+            { name: "Japón", capital: "Tokio", continent: "Asia", code: "jp", emoji: "🇯🇵", fact: "Tiene trenes bala rapidísimos y cerezos que se pintan de rosa en primavera." },
+            { name: "China", capital: "Pekín", continent: "Asia", code: "cn", emoji: "🇨🇳", fact: "¡Aquí viven los osos pandas gigantes y se encuentra la Gran Muralla China!" },
+            { name: "India", capital: "Nueva Delhi", continent: "Asia", code: "in", emoji: "🇮🇳", fact: "Aquí está el Taj Mahal, un palacio de mármol blanco, y se inventó el ajedrez." },
+            { name: "Corea del Sur", capital: "Seúl", continent: "Asia", code: "kr", emoji: "🇰🇷", fact: "Es famosa por su música K-Pop, sus robots modernos y su comida deliciosa." },
+            { name: "Tailandia", capital: "Bangkok", continent: "Asia", code: "th", emoji: "🇹🇭", fact: "Es la Tierra de las Sonrisas y los elefantes son animales muy queridos." },
+            { name: "Indonesia", capital: "Yakarta", continent: "Asia", code: "id", emoji: "🇮🇩", fact: "Es un país formado por miles de islas donde vive el dragón de Komodo." },
+            { name: "Filipinas", capital: "Manila", continent: "Asia", code: "ph", emoji: "🇵🇭", fact: "Aquí vive el tarsero, un monito pequeñísimo con ojos gigantes." },
+            { name: "Vietnam", capital: "Hanói", continent: "Asia", code: "vn", emoji: "🇻🇳", fact: "La bahía de Ha Long tiene más de mil islas verdes que salen del mar." },
+            { name: "Turquía", capital: "Ankara", continent: "Asia", code: "tr", emoji: "🇹🇷", fact: "En Capadocia el cielo se llena de cientos de globos aerostáticos de colores." },
+            { name: "Egipto (Sinaí) / Arabia Saudita", capital: "Riad", continent: "Asia", code: "sa", emoji: "🇸🇦", fact: "Es un país con enormes dunas de arena dorada y camellos." },
+            { name: "Emiratos Árabes Unidos", capital: "Abu Dabi", continent: "Asia", code: "ae", emoji: "🇦🇪", fact: "Aquí está el Burj Khalifa, ¡el edificio más alto de todo el mundo!" },
+            { name: "Catar", capital: "Doha", continent: "Asia", code: "qa", emoji: "🇶🇦", fact: "Tiene estadios súper modernos y el órix árabe es su animal nacional." },
+            { name: "Israel", capital: "Jerusalén", continent: "Asia", code: "il", emoji: "🇮🇱", fact: "En el Mar Muerto el agua es tan salada que puedes flotar sin esforzarte." },
+            { name: "Jordania", capital: "Amán", continent: "Asia", code: "jo", emoji: "🇯🇴", fact: "Aquí está Petra, una ciudad antigua tallada directamente en roca rosada." },
+            { name: "Malasia", capital: "Kuala Lumpur", continent: "Asia", code: "my", emoji: "🇲🇾", fact: "Las Torres Petronas son dos rascacielos gemelos unidos por un puente alto." },
+            { name: "Singapur", capital: "Singapur", continent: "Asia", code: "sg", emoji: "🇸🇬", fact: "Tiene jardines con árboles gigantes iluminados que parecen del futuro." },
+            { name: "Nepal", capital: "Katmandú", continent: "Asia", code: "np", emoji: "🇳🇵", fact: "Aquí está el Monte Everest y su bandera es la única que no es rectangular." },
+            { name: "Mongolia", capital: "Ulán Bator", continent: "Asia", code: "mn", emoji: "🇲🇳", fact: "Es famosa por sus caballos salvajes y sus casas redondas llamadas gers." },
+            { name: "Irán", capital: "Teherán", continent: "Asia", code: "ir", emoji: "🇮🇷", fact: "Es el lugar donde se hacen las alfombras persas más coloridas del mundo." },
+            { name: "Kazajistán", capital: "Astaná", continent: "Asia", code: "kz", emoji: "🇰🇿", fact: "¡Se dice que de sus montañas nacieron las primeras manzanas del planeta!" },
+
+            // ÁFRICA (20 países)
+            { name: "Egipto", capital: "El Cairo", continent: "África", code: "eg", emoji: "🇪🇬", fact: "Es el hogar de las grandes pirámides y la misteriosa Esfinge junto al río Nilo." },
+            { name: "Sudáfrica", capital: "Pretoria", continent: "África", code: "za", emoji: "🇿🇦", fact: "En sus playas puedes ver pingüinos africanos tomando el sol." },
+            { name: "Kenia", capital: "Nairobi", continent: "África", code: "ke", emoji: "🇰🇪", fact: "Es uno de los mejores lugares del mundo para ver leones, cebras y jirafas libres." },
+            { name: "Marruecos", capital: "Rabat", continent: "África", code: "ma", emoji: "🇲🇦", fact: "Tiene una ciudad entera pintada de azul llamada Chefchaouen." },
+            { name: "Nigeria", capital: "Abuya", continent: "África", code: "ng", emoji: "🇳🇬", fact: "Es el país con más personas de toda África y ama la música alegre." },
+            { name: "Etiopía", capital: "Adís Abeba", continent: "África", code: "et", emoji: "🇪🇹", fact: "Tiene su propio calendario ¡con 13 meses en el año!" },
+            { name: "Tanzania", capital: "Dodoma", continent: "África", code: "tz", emoji: "🇹🇿", fact: "Aquí se encuentra el Monte Kilimanjaro, la montaña más alta de África." },
+            { name: "Madagascar", capital: "Antananarivo", continent: "África", code: "mg", emoji: "🇲🇬", fact: "Es una isla gigante donde viven los lémures de cola anillada y los árboles baobab." },
+            { name: "Argelia", capital: "Argel", continent: "África", code: "dz", emoji: "🇩🇿", fact: "Es el país más grande de África y aquí vive el fénec, un zorro con orejas enormes." },
+            { name: "Senegal", capital: "Dakar", continent: "África", code: "sn", emoji: "🇸🇳", fact: "Tiene un lago llamado Lago Retba ¡cuya agua es de color rosado!" },
+            { name: "Ghana", capital: "Acra", continent: "África", code: "gh", emoji: "🇬🇭", fact: "Es famosa por sus telas coloridas kente y su producción de cacao." },
+            { name: "Túnez", capital: "Túnez", continent: "África", code: "tn", emoji: "🇹🇳", fact: "Tiene desiertos dorados y antiguas ruinas romanas junto al mar." },
+            { name: "Angola", capital: "Luanda", continent: "África", code: "ao", emoji: "🇦🇴", fact: "En sus parques naturales viven elefantes y enormes cataratas." },
+            { name: "Camerún", capital: "Yaundé", continent: "África", code: "cm", emoji: "🇨🇲", fact: "A sus jugadores de fútbol les dicen los Leones Indomables." },
+            { name: "Costa de Marfil", capital: "Yamusukro", continent: "África", code: "ci", emoji: "🇨🇮", fact: "Es el mayor productor de cacao del mundo, ¡esencial para hacer chocolate!" },
+            { name: "Namibia", capital: "Windhoek", continent: "África", code: "na", emoji: "🇳🇦", fact: "Aquí las dunas gigantes de arena naranja llegan directamente hasta el mar." },
+            { name: "Botsuana", capital: "Gaborone", continent: "África", code: "bw", emoji: "🇧🇼", fact: "Tiene la población más grande de elefantes africanos del planeta." },
+            { name: "Uganda", capital: "Kampala", continent: "África", code: "ug", emoji: "🇺🇬", fact: "En su bandera aparece la grulla coronada, un ave elegante con corona de plumas." },
+            { name: "Zimbabue", capital: "Harare", continent: "África", code: "zw", emoji: "🇿🇼", fact: "Comparte las Cataratas Victoria, llamadas 'El humo que truena'." },
+            { name: "R. D. del Congo", capital: "Kinsasa", continent: "África", code: "cd", emoji: "🇨🇩", fact: "En sus bosques vive el okapi, un animal tímido con patas rayadas como cebra." },
+
+            // OCEANÍA (11 países)
+            { name: "Australia", capital: "Canberra", continent: "Oceanía", code: "au", emoji: "🇦🇺", fact: "¡Aquí viven más canguros que personas, además de koalas y ornitorrincos!" },
+            { name: "Nueva Zelanda", capital: "Wellington", continent: "Oceanía", code: "nz", emoji: "🇳🇿", fact: "Es el hogar del kiwi, un pájaro redondito que no vuela." },
+            { name: "Fiyi", capital: "Suva", continent: "Oceanía", code: "fj", emoji: "🇫🇯", fact: "Es un grupo de más de 300 islas con agua turquesa y peces de colores." },
+            { name: "Papúa Nueva Guinea", capital: "Port Moresby", continent: "Oceanía", code: "pg", emoji: "🇵🇬", fact: "Aquí se hablan más de 800 idiomas diferentes." },
+            { name: "Samoa", capital: "Apia", continent: "Oceanía", code: "ws", emoji: "🇼🇸", fact: "Es uno de los primeros lugares del mundo en recibir cada nuevo amanecer." },
+            { name: "Tonga", capital: "Nukualofa", continent: "Oceanía", code: "to", emoji: "🇹🇴", fact: "En sus islas las ballenas jorobadas nadan muy cerca de la costa." },
+            { name: "Vanuatu", capital: "Port Vila", continent: "Oceanía", code: "vu", emoji: "🇻🇺", fact: "Tiene arrecifes de coral tan bonitos que parecen jardines bajo el agua." },
+            { name: "Islas Salomón", capital: "Honiara", continent: "Oceanía", code: "sb", emoji: "🇸🇧", fact: "Está formado por casi mil islas tropicales en el océano Pacífico." },
+            { name: "Kiribati", capital: "Tarawa", continent: "Oceanía", code: "ki", emoji: "🇰🇮", fact: "¡Es el primer país del mundo que celebra la llegada del Año Nuevo!" },
+            { name: "Palaos", capital: "Ngerulmud", continent: "Oceanía", code: "pw", emoji: "🇵🇼", fact: "Tiene lagunas azules súper limpias llenas de tortugas marinas." },
+            { name: "Micronesia", capital: "Palikir", continent: "Oceanía", code: "fm", emoji: "FM", emoji: "🇫🇲", fact: "Su nombre significa 'pequeñas islas' y está rodeado de aguas cristalinas." }
+        ];
+
+        // Corregir nombre de Arabia Saudita para mayor claridad
+        countriesData.find(c => c.code === "sa").name = "Arabia Saudita";
+
+        // ============================================================
+        // ESTADO DE LA APLICACIÓN
+        // ============================================================
+        let selectedContinent = "Todos";
+        let searchQuery = "";
+        let visitedCountries = new Set(JSON.parse(localStorage.getItem("explorador_visitados") || "[]"));
+        let currentModalCountry = null;
+
+        // Estado del Quiz
+        let quizScore = 0;
+        let quizStreak = 0;
+        let quizCurrentCountry = null;
+        let quizAnswered = false;
+
+        // Referencias del DOM
+        const continentsBar = document.getElementById("continents-bar");
+        const countriesGrid = document.getElementById("countries-grid");
+        const emptyState = document.getElementById("empty-state");
+        const searchInput = document.getElementById("search-input");
+        const sectionTitle = document.getElementById("section-title");
+        const guideMessage = document.getElementById("guide-message");
+        const visitedCountEl = document.getElementById("visited-count");
+        const totalCountEl = document.getElementById("total-count");
+
+        // Modal país
+        const countryModal = document.getElementById("country-modal");
+        const closeCountryModal = document.getElementById("close-country-modal");
+        const modalBanner = document.getElementById("modal-banner");
+        const modalFlagImg = document.getElementById("modal-flag-img");
+        const modalFlagEmoji = document.getElementById("modal-flag-emoji");
+        const modalContinentBadge = document.getElementById("modal-continent-badge");
+        const modalStamp = document.getElementById("modal-stamp");
+        const modalCountryName = document.getElementById("modal-country-name");
+        const modalCapitalName = document.getElementById("modal-capital-name");
+        const modalFunFact = document.getElementById("modal-fun-fact");
+        const modalSpeakBtn = document.getElementById("modal-speak-btn");
+        const modalStampBtn = document.getElementById("modal-stamp-btn");
+
+        // Modal quiz
+        const quizModal = document.getElementById("quiz-modal");
+        const openQuizBtn = document.getElementById("open-quiz-btn");
+        const closeQuizModal = document.getElementById("close-quiz-modal");
+        const quizScopeLabel = document.getElementById("quiz-scope-label");
+        const quizScoreEl = document.getElementById("quiz-score");
+        const quizStreakEl = document.getElementById("quiz-streak");
+        const quizFlagImg = document.getElementById("quiz-flag-img");
+        const quizFlagEmoji = document.getElementById("quiz-flag-emoji");
+        const quizCountryName = document.getElementById("quiz-country-name");
+        const quizOptions = document.getElementById("quiz-options");
+        const quizFeedback = document.getElementById("quiz-feedback");
+        const quizNextBtn = document.getElementById("quiz-next-btn");
+
+        // ============================================================
+        // FUNCIONES DE UTILIDAD (AUDIO Y CONFETI)
+        // ============================================================
+        function speakSpanish(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'es-ES';
+            utter.rate = 0.95;
+            utter.pitch = 1.08;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function launchConfetti() {
+            const colors = ['#F43F5E', '#3B82F6', '#10B981', '#F59E0B', '#A855F7', '#06B6D4'];
+            for (let i = 0; i < 28; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = (Math.random() * 100) + 'vw';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = (1.1 + Math.random() * 1.1) + 's';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 2300);
+            }
+        }
+
+        function updatePassportUI() {
+            visitedCountEl.textContent = visitedCountries.size;
+            totalCountEl.textContent = countriesData.length;
+        }
+
+        function getContinentInfo(id) {
+            return continentsData.find(c => c.id === id) || continentsData[0];
+        }
+
+        function getFilteredCountries() {
+            return countriesData.filter(country => {
+                const matchCont = selectedContinent === "Todos" || country.continent === selectedContinent;
+                const q = searchQuery.trim().toLowerCase();
+                const matchSearch = !q ||
+                    country.name.toLowerCase().includes(q) ||
+                    country.capital.toLowerCase().includes(q);
+                return matchCont && matchSearch;
+            });
+        }
+
+        // ============================================================
+        // RENDERIZADO DE CONTINENTES Y PAÍSES
+        // ============================================================
+        function renderContinents() {
+            continentsBar.innerHTML = '';
+            continentsData.forEach(cont => {
+                const isActive = selectedContinent === cont.id;
+                const count = cont.id === "Todos"
+                    ? countriesData.length
+                    : countriesData.filter(c => c.continent === cont.id).length;
+
+                const btn = document.createElement('button');
+                btn.className = `btn-toy rounded-2xl border-2 px-3 py-3 font-fun font-bold text-base sm:text-lg flex flex-col items-center justify-center gap-0.5 cursor-pointer ${isActive ? cont.colorBtn : cont.colorInactive}`;
+                btn.innerHTML = `
+                    <span class="text-2xl sm:text-3xl leading-none">${cont.emoji}</span>
+                    <span>${cont.id === "Todos" ? "Todos" : cont.name}</span>
+                    <span class="text-[11px] font-extrabold opacity-85">${count} países</span>
+                `;
+                btn.addEventListener('click', () => {
+                    selectedContinent = cont.id;
+                    guideMessage.textContent = cont.story;
+                    sectionTitle.innerHTML = `<span>${cont.emoji}</span> ${cont.id === "Todos" ? "Todos los países del mundo" : "Países de " + cont.name}`;
+                    renderContinents();
+                    renderCountries();
+                });
+                continentsBar.appendChild(btn);
+            });
+        }
+
+        function renderCountries() {
+            const list = getFilteredCountries();
+            countriesGrid.innerHTML = '';
+
+            if (list.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            list.forEach(country => {
+                const isVisited = visitedCountries.has(country.name);
+                const contInfo = getContinentInfo(country.continent);
+
+                const card = document.createElement('button');
+                card.className = `country-card bg-white rounded-2xl p-3 border-2 ${isVisited ? 'border-emerald-400 bg-emerald-50/30' : 'border-slate-100'} shadow-sm flex flex-col items-center text-center cursor-pointer relative overflow-hidden`;
+                card.innerHTML = `
+                    ${isVisited ? '<span class="absolute top-2 right-2 bg-emerald-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-sm">✓</span>' : ''}
+                    <div class="w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden border-2 border-slate-100 shadow-sm bg-slate-50 flex items-center justify-center mb-2.5">
+                        <img src="https://flagcdn.com/w160/${country.code}.png" alt="Bandera de ${country.name}" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="hidden text-4xl">${country.emoji}</span>
+                    </div>
+                    <div class="font-fun font-bold text-slate-800 text-base sm:text-lg leading-tight">${country.name}</div>
+                    <div class="text-[11px] font-extrabold mt-1 px-2 py-0.5 rounded-full ${contInfo.bannerBg} ${contInfo.badgeText}">
+                        ${country.continent}
+                    </div>
+                `;
+                card.addEventListener('click', () => openCountryModal(country));
+                countriesGrid.appendChild(card);
+            });
+        }
+
+        // ============================================================
+        // MODAL DE PAÍS (BANDERA, CAPITAL Y PASAPORTE)
+        // ============================================================
+        function openCountryModal(country) {
+            currentModalCountry = country;
+            const contInfo = getContinentInfo(country.continent);
+            const isVisited = visitedCountries.has(country.name);
+
+            modalBanner.className = `${contInfo.bannerBg} p-6 flex flex-col items-center justify-center relative`;
+            modalContinentBadge.textContent = `${contInfo.emoji} ${country.continent}`;
+            modalContinentBadge.className = `mt-3 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white/90 ${contInfo.badgeText} shadow-sm`;
+
+            modalFlagImg.style.display = 'block';
+            modalFlagEmoji.style.display = 'none';
+            modalFlagImg.src = `https://flagcdn.com/w320/${country.code}.png`;
+            modalFlagImg.alt = `Bandera de ${country.name}`;
+            modalFlagEmoji.textContent = country.emoji;
+
+            modalCountryName.textContent = country.name;
+            modalCapitalName.textContent = country.capital;
+            modalFunFact.textContent = country.fact;
+
+            if (isVisited) {
+                modalStamp.classList.remove('hidden');
+                modalStampBtn.innerHTML = '<span>✓</span> ¡Ya visitado!';
+                modalStampBtn.className = 'btn-toy bg-emerald-100 text-emerald-700 border-2 border-emerald-300 font-fun font-bold text-base py-3 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer';
+            } else {
+                modalStamp.classList.add('hidden');
+                modalStampBtn.innerHTML = '<span>⭐</span> ¡Marcar visitado!';
+                modalStampBtn.className = 'btn-toy bg-emerald-500 hover:bg-emerald-600 text-white font-fun font-bold text-base py-3 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer';
+            }
+
+            guideMessage.textContent = `¡Mira qué genial! La capital de ${country.name} es ${country.capital}. ${country.fact}`;
+            countryModal.classList.remove('hidden');
+            countryModal.classList.add('flex');
+        }
+
+        function closeCountryModalFn() {
+            countryModal.classList.add('hidden');
+            countryModal.classList.remove('flex');
+            window.speechSynthesis?.cancel();
+        }
+
+        closeCountryModal.addEventListener('click', closeCountryModalFn);
+        countryModal.addEventListener('click', (e) => {
+            if (e.target === countryModal) closeCountryModalFn();
+        });
+
+        modalSpeakBtn.addEventListener('click', () => {
+            if (!currentModalCountry) return;
+            speakSpanish(`La capital de ${currentModalCountry.name} es ${currentModalCountry.capital}`);
+        });
+
+        modalStampBtn.addEventListener('click', () => {
+            if (!currentModalCountry) return;
+            if (!visitedCountries.has(currentModalCountry.name)) {
+                visitedCountries.add(currentModalCountry.name);
+                localStorage.setItem("explorador_visitados", JSON.stringify([...visitedCountries]));
+                updatePassportUI();
+                launchConfetti();
+                speakSpanish(`¡Excelente! Sellaste tu pasaporte en ${currentModalCountry.name}`);
+                openCountryModal(currentModalCountry);
+                renderCountries();
+            } else {
+                visitedCountries.delete(currentModalCountry.name);
+                localStorage.setItem("explorador_visitados", JSON.stringify([...visitedCountries]));
+                updatePassportUI();
+                openCountryModal(currentModalCountry);
+                renderCountries();
+            }
+        });
+
+        document.getElementById('speak-guide-btn').addEventListener('click', () => {
+            speakSpanish(guideMessage.textContent);
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderCountries();
+        });
+
+        // ============================================================
+        // MINI-JUEGO: ADIVINA LA CAPITAL
+        // ============================================================
+        function getQuizPool() {
+            const pool = selectedContinent === "Todos"
+                ? countriesData
+                : countriesData.filter(c => c.continent === selectedContinent);
+            return pool.length >= 4 ? pool : countriesData;
+        }
+
+        function loadQuizQuestion() {
+            quizAnswered = false;
+            quizFeedback.classList.add('hidden');
+            quizNextBtn.classList.add('hidden');
+
+            const pool = getQuizPool();
+            quizScopeLabel.textContent = selectedContinent === "Todos"
+                ? "Continente: Todo el mundo"
+                : `Continente: ${selectedContinent}`;
+
+            const target = pool[Math.floor(Math.random() * pool.length)];
+            quizCurrentCountry = target;
+
+            // Generar 3 distractores diferentes
+            const otherCapitals = countriesData
+                .filter(c => c.capital !== target.capital)
+                .map(c => c.capital);
+            const shuffledOthers = [...new Set(otherCapitals)].sort(() => Math.random() - 0.5).slice(0, 3);
+            const options = [target.capital, ...shuffledOthers].sort(() => Math.random() - 0.5);
+
+            quizFlagImg.style.display = 'block';
+            quizFlagEmoji.style.display = 'none';
+            quizFlagImg.src = `https://flagcdn.com/w320/${target.code}.png`;
+            quizFlagEmoji.textContent = target.emoji;
+            quizCountryName.textContent = target.name;
+
+            quizOptions.innerHTML = '';
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-toy bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 text-slate-800 font-fun font-bold text-base sm:text-lg py-3 px-4 rounded-2xl cursor-pointer';
+                btn.textContent = opt;
+                btn.addEventListener('click', () => checkQuizAnswer(btn, opt));
+                quizOptions.appendChild(btn);
+            });
+        }
+
+        function checkQuizAnswer(clickedBtn, chosenCapital) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const correct = quizCurrentCountry.capital;
+            const allButtons = quizOptions.querySelectorAll('button');
+            allButtons.forEach(b => {
+                b.disabled = true;
+                if (b.textContent === correct) {
+                    b.className = 'bg-emerald-500 border-2 border-emerald-600 text-white font-fun font-bold text-base sm:text-lg py-3 px-4 rounded-2xl shadow-md';
+                }
+            });
+
+            if (chosenCapital === correct) {
+                quizScore += 10;
+                quizStreak += 1;
+                quizScoreEl.textContent = quizScore;
+                quizStreakEl.textContent = quizStreak;
+                quizFeedback.textContent = `🎉 ¡Súper bien! La capital de ${quizCurrentCountry.name} es ${correct}.`;
+                quizFeedback.className = 'rounded-2xl p-3 font-fun font-bold text-base mb-4 bg-emerald-100 text-emerald-800 border-2 border-emerald-300';
+                launchConfetti();
+                speakSpanish(`¡Muy bien! La capital de ${quizCurrentCountry.name} es ${correct}`);
+            } else {
+                quizStreak = 0;
+                quizStreakEl.textContent = quizStreak;
+                clickedBtn.className = 'bg-rose-500 border-2 border-rose-600 text-white font-fun font-bold text-base sm:text-lg py-3 px-4 rounded-2xl';
+                quizFeedback.textContent = `💪 ¡Casi! La capital correcta de ${quizCurrentCountry.name} es ${correct}.`;
+                quizFeedback.className = 'rounded-2xl p-3 font-fun font-bold text-base mb-4 bg-amber-100 text-amber-800 border-2 border-amber-300';
+                speakSpanish(`¡Casi! La capital correcta de ${quizCurrentCountry.name} es ${correct}`);
+            }
+
+            quizNextBtn.classList.remove('hidden');
+        }
+
+        openQuizBtn.addEventListener('click', () => {
+            quizModal.classList.remove('hidden');
+            quizModal.classList.add('flex');
+            loadQuizQuestion();
+        });
+
+        closeQuizModal.addEventListener('click', () => {
+            quizModal.classList.add('hidden');
+            quizModal.classList.remove('flex');
+            window.speechSynthesis?.cancel();
+        });
+
+        quizModal.addEventListener('click', (e) => {
+            if (e.target === quizModal) {
+                quizModal.classList.add('hidden');
+                quizModal.classList.remove('flex');
+            }
+        });
+
+        quizNextBtn.addEventListener('click', loadQuizQuestion);
+
+        // ============================================================
+        // INICIALIZACIÓN
+        // ============================================================
+        updatePassportUI();
+        renderContinents();
+        renderCountries();
+    </script>
+</body>
+</html>
