@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master "-ish" | Dashboard Interactivo de Inglés</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .fade-in { animation: fadeIn 0.35s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          -ish
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Laboratorio de Inglés: El Sufijo "-ish"</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Dashboard interactivo para clases • Pronunciación en vivo</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="headerScoreBadge" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Quiz: <span id="headerScore">0</span>/6
+        </span>
+        <button onclick="downloadSelfHTML()" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Descargar index.html</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+    
+    <!-- Primary Section Tabs -->
+    <div class="flex flex-wrap gap-2 mb-6 sm:mb-8 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm w-fit max-w-full">
+      <button onclick="switchMainSection('explore')" id="tab-explore" class="main-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition bg-brand-600 text-white shadow-sm cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        Exploración (5 Usos)
+      </button>
+      <button onclick="switchMainSection('builder')" id="tab-builder" class="main-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+        Word Builder
+      </button>
+      <button onclick="switchMainSection('quiz')" id="tab-quiz" class="main-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        Quiz & Casos Prácticos
+      </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: EXPLORACIÓN (5 MÓDULOS)                        -->
+    <!-- ========================================================= -->
+    <section id="section-explore" class="fade-in">
+      <!-- Intro Banner -->
+      <div class="bg-gradient-to-r from-brand-600 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white mb-6 shadow-md relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold tracking-wide uppercase mb-3">Guía Interactiva</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">¿Por qué agregamos "-ish" al final de las palabras?</h2>
+          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+            En inglés, <strong class="text-white">-ish</strong> es un sufijo súper útil que significa aproximadamente <em>"más o menos"</em>, <em>"un poco"</em>, <em>"al estilo de"</em> o indica una nacionalidad. Selecciona cada módulo para escuchar ejemplos reales y poner a prueba tu comprensión ocultando o revelando las traducciones.
+          </p>
+        </div>
+        <div class="hidden lg:block absolute -right-6 -bottom-10 text-[160px] font-black text-white/10 select-none pointer-events-none">
+          -ish
+        </div>
+      </div>
+
+      <!-- Module Selector Pills -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-6" id="moduleButtons">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Active Module Content Card -->
+      <div id="moduleDisplay" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm fade-in">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: WORD BUILDER LAB                               -->
+    <!-- ========================================================= -->
+    <section id="section-builder" class="hidden fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left: Selector List -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <h2 class="text-lg font-bold text-slate-900">1. Elige una palabra base</h2>
+          </div>
+          <p class="text-sm text-slate-500 mb-5">Haz clic en cualquier palabra para transformarla dinámicamente añadiendo <strong class="text-brand-600">-ish</strong>.</p>
+          
+          <div id="builderWordList" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Interactive Transformer -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wide" id="builderCategoryBadge">Adjetivo</span>
+              <button onclick="speakCurrentBuilder()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                Escuchar pronunciación
+              </button>
+            </div>
+
+            <!-- Visual Equation -->
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 bg-slate-50 border border-slate-200/80 rounded-2xl p-6 mb-6">
+              <div class="text-center">
+                <div class="text-xs text-slate-400 uppercase font-semibold mb-1">Base</div>
+                <div id="builderBaseWord" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xl sm:text-2xl font-bold text-slate-800 shadow-sm">eight</div>
+              </div>
+              <div class="text-2xl font-bold text-slate-400">+</div>
+              <div class="text-center">
+                <div class="text-xs text-slate-400 uppercase font-semibold mb-1">Sufijo</div>
+                <button id="builderToggleSuffix" onclick="toggleBuilderSuffix()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xl sm:text-2xl font-bold shadow-sm transition cursor-pointer">
+                  -ish
+                </button>
+              </div>
+              <div class="text-2xl font-bold text-slate-400">=</div>
+              <div class="text-center">
+                <div class="text-xs text-slate-400 uppercase font-semibold mb-1">Resultado</div>
+                <div id="builderResultWord" class="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xl sm:text-2xl font-extrabold text-emerald-700 shadow-sm">eight-ish</div>
+              </div>
+            </div>
+
+            <!-- Toggle Hint -->
+            <p class="text-center text-xs text-slate-400 mb-6">Tip: Haz clic en el botón azul <strong class="text-brand-600">-ish</strong> para activar o desactivar el sufijo y comparar el significado.</p>
+
+            <!-- Meaning Comparison -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold text-slate-500 uppercase mb-1">Significado Original</div>
+                <div id="builderBaseMeaning" class="text-base font-semibold text-slate-800">Ocho (exacto)</div>
+              </div>
+              <div id="builderIshMeaningCard" class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 transition-all">
+                <div class="text-xs font-bold text-emerald-700 uppercase mb-1">Con "-ish"</div>
+                <div id="builderIshMeaning" class="text-base font-semibold text-emerald-900">Como a las ocho / alrededor de ocho</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Example Box -->
+          <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-brand-700 uppercase mb-1">Oración de ejemplo en contexto</div>
+                <p id="builderExampleEn" class="text-base sm:text-lg font-bold text-slate-900 mb-1">"Let's grab dinner at eight-ish."</p>
+                <p id="builderExampleEs" class="text-sm text-slate-600">"Vamos a cenar como a las ocho."</p>
+              </div>
+              <button onclick="speakText(document.getElementById('builderExampleEn').innerText.replace(/['\"]/g, ''))" class="shrink-0 p-2.5 rounded-xl bg-white hover:bg-brand-600 text-brand-600 hover:text-white border border-indigo-200 transition shadow-sm cursor-pointer" title="Escuchar oración">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: QUIZ & CASOS PRÁCTICOS                         -->
+    <!-- ========================================================= -->
+    <section id="section-quiz" class="hidden fade-in">
+      <div class="max-w-3xl mx-auto">
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          
+          <!-- Quiz Header & Progress -->
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Casos Prácticos Dinámicos</h2>
+              <p class="text-sm text-slate-500">Elige la mejor respuesta para cada situación real.</p>
+            </div>
+            <div class="text-right">
+              <div class="text-xs font-semibold text-slate-400 uppercase">Puntuación</div>
+              <div class="text-2xl font-extrabold text-brand-600"><span id="quizScore">0</span> / <span id="quizTotal">6</span></div>
+            </div>
+          </div>
+
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-6">
+            <div id="quizProgressBar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 16.6%;"></div>
+          </div>
+
+          <!-- Active Question Area -->
+          <div id="quizContainer">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Final Results Area -->
+          <div id="quizResult" class="hidden text-center py-6">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h3 class="text-2xl font-extrabold text-slate-900 mb-2">¡Quiz Completado!</h3>
+            <p id="quizFinalMessage" class="text-slate-600 mb-6"></p>
+            <button onclick="resetQuiz()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold transition shadow-sm cursor-pointer">
+              Intentar de nuevo
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        Diseñado como recurso interactivo para clases de inglés • Funciona 100% en el navegador (listo para <strong>GitHub Pages</strong>).
+      </div>
+      <div class="flex items-center gap-4">
+        <span>Audio: Web Speech API</span>
+        <button onclick="downloadSelfHTML()" class="text-brand-600 hover:underline font-semibold cursor-pointer">Descargar código (index.html)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-2.5 rounded-xl text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    Archivo listo
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. DATA: MÓDULOS DE EXPLORACIÓN
+    // =========================================================
+    const modules = [
+      {
+        id: 'approx',
+        shortTitle: 'Aproximación',
+        badge: 'Módulo 1',
+        icon: '⏰',
+        color: 'indigo',
+        title: 'Aproximación o "más o menos" (Horas, números y edades)',
+        summary: 'Es el uso más común en el inglés hablado del día a día. Se agrega al final de una hora, un número o una edad para indicar que el dato no es exacto.',
+        rule: 'Hora / Edad / Número + -ish  →  "Alrededor de..." / "Como a las..."',
+        examples: [
+          {
+            term: 'seven-ish',
+            meaning: 'Como a las siete / alrededor de las 7',
+            en: "Let's meet at seven-ish.",
+            es: 'Nos vemos como a las siete.'
+          },
+          {
+            term: 'thirty-ish',
+            meaning: 'De unos treinta y tantos años',
+            en: 'He is thirty-ish.',
+            es: 'Él tiene alrededor de treinta años.'
+          },
+          {
+            term: '50-ish',
+            meaning: 'Unos cincuenta / alrededor de 50',
+            en: 'There were 50-ish people at the party.',
+            es: 'Había alrededor de 50 personas en la fiesta.'
+          },
+          {
+            term: 'nine-ish',
+            meaning: 'Tipo nueve / cerca de las 9',
+            en: 'The movie starts at nine-ish.',
+            es: 'La película empieza como a las nueve.'
+          }
+        ]
+      },
+      {
+        id: 'adjectives',
+        shortTitle: 'Adjetivos',
+        badge: 'Módulo 2',
+        icon: '🎨',
+        color: 'emerald',
+        title: 'Suavizar adjetivos ("un poco" o "medio")',
+        summary: 'Cuando no quieres ser tan directo o exacto con una cualidad (como un color, altura o temperatura), agregas "-ish" al final para suavizarla.',
+        rule: 'Adjetivo + -ish  →  "Un poco..." / "Medio..." / "Casi..."',
+        examples: [
+          {
+            term: 'blueish',
+            meaning: 'Azulado / como azul',
+            en: 'She bought a blueish jacket.',
+            es: 'Ella compró una chaqueta azulada.'
+          },
+          {
+            term: 'tallish',
+            meaning: 'Más o menos alto / algo alto',
+            en: 'My brother is tallish for his age.',
+            es: 'Mi hermano es algo alto para su edad.'
+          },
+          {
+            term: 'oldish',
+            meaning: 'Medio viejo / ya algo viejo',
+            en: 'This car is oldish, but it runs great.',
+            es: 'Este carro está medio viejo, pero funciona genial.'
+          },
+          {
+            term: 'coldish',
+            meaning: 'Un poco frío / fresquito',
+            en: 'The water is coldish today.',
+            es: 'El agua está un poco fría hoy.'
+          },
+          {
+            term: 'reddish',
+            meaning: 'Rojizo / tirando a rojo',
+            en: 'The sky turned reddish at sunset.',
+            es: 'El cielo se puso rojizo al atardecer.'
+          }
+        ]
+      },
+      {
+        id: 'nouns',
+        shortTitle: 'Al estilo de',
+        badge: 'Módulo 3',
+        icon: '🎭',
+        color: 'violet',
+        title: 'Decir "al estilo de" o "parecido a" (Sustantivos)',
+        summary: 'Se agrega a sustantivos para describir que una persona o cosa tiene características, actitudes o apariencia similares a ese sustantivo.',
+        rule: 'Sustantivo + -ish  →  "Que actúa o se parece a..."',
+        examples: [
+          {
+            term: 'childish',
+            meaning: 'Infantil (que actúa como un niño)',
+            en: "Don't be so childish about it.",
+            es: 'No seas tan infantil al respecto.'
+          },
+          {
+            term: 'bookish',
+            meaning: 'Intelectual o muy estudioso (entre libros)',
+            en: 'He is a quiet, bookish student.',
+            es: 'Él es un estudiante callado y muy estudioso.'
+          },
+          {
+            term: 'selfish',
+            meaning: 'Egoísta (que solo piensa en sí mismo)',
+            en: 'It was selfish not to share the food.',
+            es: 'Fue egoísta no compartir la comida.'
+          },
+          {
+            term: 'girlish',
+            meaning: 'Femenino / juvenil (estilo de chica)',
+            en: 'She laughed with a girlish smile.',
+            es: 'Ella rió con una sonrisa juvenil.'
+          }
+        ]
+      },
+      {
+        id: 'nationalities',
+        shortTitle: 'Nacionalidades',
+        badge: 'Módulo 4',
+        icon: '🌍',
+        color: 'sky',
+        title: 'Nacionalidades e idiomas',
+        summary: 'En muchos casos, "-ish" es simplemente la terminación propia de una nacionalidad o de un idioma en inglés.',
+        rule: 'País / Región + -ish  →  Gentilicio o idioma',
+        examples: [
+          {
+            term: 'Spanish',
+            meaning: 'Español / de España',
+            en: 'She speaks Spanish fluently.',
+            es: 'Ella habla español con fluidez.'
+          },
+          {
+            term: 'English',
+            meaning: 'Inglés / de Inglaterra',
+            en: 'We are practicing English today.',
+            es: 'Hoy estamos practicando inglés.'
+          },
+          {
+            term: 'British',
+            meaning: 'Británico / del Reino Unido',
+            en: 'They love British comedy shows.',
+            es: 'A ellos les encantan los programas de comedia británicos.'
+          },
+          {
+            term: 'Turkish',
+            meaning: 'Turco / de Turquía',
+            en: 'I tried Turkish coffee for the first time.',
+            es: 'Probé café turco por primera vez.'
+          },
+          {
+            term: 'Polish',
+            meaning: 'Polaco / de Polonia',
+            en: 'My neighbor is Polish.',
+            es: 'Mi vecino es polaco.'
+          }
+        ]
+      },
+      {
+        id: 'alone',
+        shortTitle: '"ish" solo',
+        badge: 'Módulo Extra',
+        icon: '💬',
+        color: 'amber',
+        title: '"-ish" usado solo en conversación informal',
+        summary: 'En conversaciones cotidianas e informales, los hablantes nativos usan la palabra "ish" completamente sola como respuesta para decir "más o menos" o "casi".',
+        rule: 'Pregunta directa  →  "Ish." ("Más o menos / No del todo")',
+        examples: [
+          {
+            term: 'Diálogo 1: ¿Listo?',
+            meaning: 'Casi listo / más o menos',
+            en: '— Are you ready to go?  — Ish.',
+            es: '— ¿Estás listo para irnos?  — Más o menos / casi.'
+          },
+          {
+            term: 'Diálogo 2: ¿Te gustó?',
+            meaning: 'Estuvo más o menos',
+            en: '— Did you like the movie?  — Ish.',
+            es: '— ¿Te gustó la película?  — Más o menos.'
+          },
+          {
+            term: 'Diálogo 3: ¿Terminaste?',
+            meaning: 'Casi termino',
+            en: '— Are you finished with your homework?  — Ish.',
+            es: '— ¿Terminaste tu tarea?  — Casi.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 2. DATA: WORD BUILDER
+    // =========================================================
+    const builderWords = [
+      {
+        base: 'eight',
+        ish: 'eight-ish',
+        category: 'Hora / Aproximación',
+        baseMeaning: 'Ocho (exacto, 8:00)',
+        ishMeaning: 'Como a las ocho / alrededor de las 8',
+        baseExEn: "Let's grab dinner at eight.",
+        baseExEs: 'Vamos a cenar a las ocho en punto.',
+        ishExEn: "Let's grab dinner at eight-ish.",
+        ishExEs: 'Vamos a cenar como a las ocho.'
+      },
+      {
+        base: 'green',
+        ish: 'greenish',
+        category: 'Adjetivo (Color)',
+        baseMeaning: 'Verde (color puro)',
+        ishMeaning: 'Verdoso / con un tono medio verde',
+        baseExEn: 'The wall is painted green.',
+        baseExEs: 'La pared está pintada de verde.',
+        ishExEn: 'The old water had a greenish color.',
+        ishExEs: 'El agua vieja tenía un color verdoso.'
+      },
+      {
+        base: 'cold',
+        ish: 'coldish',
+        category: 'Adjetivo (Clima)',
+        baseMeaning: 'Frío',
+        ishMeaning: 'Un poco frío / fresquito',
+        baseExEn: 'It is cold outside tonight.',
+        baseExEs: 'Hace frío afuera esta noche.',
+        ishExEn: 'It is coldish outside, take a light jacket.',
+        ishExEs: 'Está un poco frío afuera, lleva una chaqueta ligera.'
+      },
+      {
+        base: 'child',
+        ish: 'childish',
+        category: 'Sustantivo → Actitud',
+        baseMeaning: 'Niño / niña',
+        ishMeaning: 'Infantil (que actúa como niño)',
+        baseExEn: 'He is just a child.',
+        baseExEs: 'Él es solo un niño.',
+        ishExEn: 'Stop acting so childish.',
+        ishExEs: 'Deja de actuar tan infantil.'
+      },
+      {
+        base: 'forty',
+        ish: 'forty-ish',
+        category: 'Edad / Número',
+        baseMeaning: 'Cuarenta (exacto)',
+        ishMeaning: 'De unos cuarenta y tantos años',
+        baseExEn: 'My uncle is forty years old.',
+        baseExEs: 'Mi tío tiene cuarenta años.',
+        ishExEn: 'The new teacher looks forty-ish.',
+        ishExEs: 'El nuevo profesor se ve de unos cuarenta y tantos.'
+      },
+      {
+        base: 'sweet',
+        ish: 'sweetish',
+        category: 'Adjetivo (Sabor)',
+        baseMeaning: 'Dulce',
+        ishMeaning: 'Ligeramente dulce / algo dulce',
+        baseExEn: 'This dessert is very sweet.',
+        baseExEs: 'Este postre es muy dulce.',
+        ishExEn: 'The sauce has a sweetish flavor.',
+        ishExEs: 'La salsa tiene un sabor ligeramente dulce.'
+      }
+    ];
+
+    // =========================================================
+    // 3. DATA: QUIZ INTERACTIVO
+    // =========================================================
+    const quizQuestions = [
+      {
+        q: 'Tu amigo te pregunta: "What time should I come to your house?" y quieres decir "como a las siete". ¿Qué respondes?',
+        options: ['At seven exact.', 'At seven-ish.', 'At sevenishness.'],
+        answer: 1,
+        explanation: 'Usamos "seven-ish" para expresar una hora aproximada ("alrededor de las siete" o "como a las siete").'
+      },
+      {
+        q: '¿Cuál es el significado de "coldish" en la oración: "The coffee is coldish now"?',
+        options: ['El café está congelado.', 'El café está hirviendo.', 'El café está un poco frío / tibio tirando a frío.'],
+        answer: 2,
+        explanation: 'Cuando agregamos "-ish" a un adjetivo como "cold", suavizamos la cualidad: "coldish" = "un poco frío".'
+      },
+      {
+        q: 'Un compañero adulto hace un berrinche porque perdió un juego de mesa. ¿Qué palabra describe mejor su actitud?',
+        options: ['bookish', 'childish', 'tallish'],
+        answer: 1,
+        explanation: '"Childish" proviene del sustantivo "child" (niño) y significa "infantil" o actuar como un niño.'
+      },
+      {
+        q: 'Completa el diálogo informal:\n— "Did you understand the whole lesson?"\n— "____." (Más o menos / No del todo)',
+        options: ['Ish', 'Oldish', 'English'],
+        answer: 0,
+        explanation: 'En conversaciones informales, decir "Ish." solo significa "más o menos", "casi" o "no del todo".'
+      },
+      {
+        q: '¿En cuál de las siguientes palabras "-ish" se usa para indicar una nacionalidad o idioma?',
+        options: ['Reddish', 'Selfish', 'Turkish'],
+        answer: 2,
+        explanation: '"Turkish" significa turco o el idioma turco (de Turquía). "Reddish" es un color suave y "selfish" significa egoísta.'
+      },
+      {
+        q: '¿Qué significa: "She looks thirty-ish"?',
+        options: ['Ella tiene exactamente 30 años.', 'Ella tiene alrededor de treinta y tantos años.', 'Ella nació el día 30.'],
+        answer: 1,
+        explanation: 'Con edades, "-ish" indica aproximación: "thirty-ish" = "de unos treinta años".'
+      }
+    ];
+
+    // =========================================================
+    // STATE
+    // =========================================================
+    let currentModuleId = 'approx';
+    let revealedTranslations = {};
+    let currentBuilderIndex = 0;
+    let builderUseIsh = true;
+
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    // =========================================================
+    // AUDIO HELPER (WEB SPEECH API)
+    // =========================================================
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Tu navegador no soporta audio en vivo.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.92;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 2500);
+    }
+
+    // =========================================================
+    // NAVIGATION
+    // =========================================================
+    function switchMainSection(section) {
+      ['explore', 'builder', 'quiz'].forEach(id => {
+        document.getElementById(`section-${id}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-${id}`);
+        btn.classList.remove('bg-brand-600', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+      });
+
+      document.getElementById(`section-${section}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${section}`);
+      activeBtn.classList.add('bg-brand-600', 'text-white', 'shadow-sm');
+      activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+    }
+
+    // =========================================================
+    // RENDER SECTION 1: EXPLORE MODULES
+    // =========================================================
+    function renderModuleButtons() {
+      const container = document.getElementById('moduleButtons');
+      container.innerHTML = modules.map(m => {
+        const isActive = m.id === currentModuleId;
+        return `
+          <button onclick="selectModule('${m.id}')" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${
+            isActive
+              ? 'bg-brand-600 border-brand-600 text-white shadow-md'
+              : 'bg-white border-slate-200 text-slate-700 hover:border-brand-300 hover:bg-brand-50/40'
+          }">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-lg">${m.icon}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">${m.badge}</span>
+            </div>
+            <div class="text-sm font-bold leading-snug">${m.shortTitle}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectModule(id) {
+      currentModuleId = id;
+      renderModuleButtons();
+      renderModuleContent();
+    }
+
+    function toggleTranslation(key) {
+      revealedTranslations[key] = !revealedTranslations[key];
+      renderModuleContent();
+    }
+
+    function renderModuleContent() {
+      const m = modules.find(item => item.id === currentModuleId);
+      const display = document.getElementById('moduleDisplay');
+
+      display.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold mb-2">
+              ${m.icon} ${m.badge}
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">${m.title}</h3>
+            <p class="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">${m.summary}</p>
+          </div>
+          <div class="shrink-0 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-slate-700">
+            <div class="text-[10px] uppercase text-slate-400 font-bold mb-0.5">Fórmula</div>
+            ${m.rule}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${m.examples.map((ex, idx) => {
+            const key = `${m.id}-${idx}`;
+            const isRevealed = !!revealedTranslations[key];
+            const safeAudio = ex.en.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            return `
+              <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200 hover:border-brand-300 transition flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-start justify-between gap-3 mb-2">
+                    <div>
+                      <span class="inline-block text-lg font-extrabold text-brand-700">${ex.term}</span>
+                      <div class="text-xs font-medium text-slate-500">${ex.meaning}</div>
+                    </div>
+                    <button onclick="speakText('${safeAudio}')" class="shrink-0 p-2 rounded-xl bg-white hover:bg-brand-600 text-brand-600 hover:text-white border border-slate-200 transition shadow-sm cursor-pointer" title="Escuchar ejemplo">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                    </button>
+                  </div>
+                  <p class="text-base font-semibold text-slate-900 mt-3">"${ex.en}"</p>
+                </div>
+
+                <div>
+                  ${isRevealed ? `
+                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-medium mb-2 fade-in">
+                      ${ex.es}
+                    </div>
+                  ` : ''}
+                  <button onclick="toggleTranslation('${key}')" class="text-xs font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1 cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    ${isRevealed ? 'Ocultar traducción' : 'Revelar traducción'}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // RENDER SECTION 2: WORD BUILDER
+    // =========================================================
+    function renderBuilderList() {
+      const container = document.getElementById('builderWordList');
+      container.innerHTML = builderWords.map((w, idx) => {
+        const isActive = idx === currentBuilderIndex;
+        return `
+          <button onclick="selectBuilderWord(${idx})" class="p-3.5 rounded-2xl border text-left transition cursor-pointer ${
+            isActive
+              ? 'bg-brand-600 border-brand-600 text-white shadow-sm'
+              : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-brand-300'
+          }">
+            <div class="text-base font-bold">${w.base}</div>
+            <div class="text-xs ${isActive ? 'text-indigo-100' : 'text-slate-500'}">${w.category}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectBuilderWord(idx) {
+      currentBuilderIndex = idx;
+      builderUseIsh = true;
+      renderBuilderList();
+      renderBuilderCard();
+    }
+
+    function toggleBuilderSuffix() {
+      builderUseIsh = !builderUseIsh;
+      renderBuilderCard();
+    }
+
+    function renderBuilderCard() {
+      const w = builderWords[currentBuilderIndex];
+      document.getElementById('builderCategoryBadge').innerText = w.category;
+      document.getElementById('builderBaseWord').innerText = w.base;
+      
+      const toggleBtn = document.getElementById('builderToggleSuffix');
+      const resultWord = document.getElementById('builderResultWord');
+      const meaningCard = document.getElementById('builderIshMeaningCard');
+
+      if (builderUseIsh) {
+        toggleBtn.classList.remove('bg-slate-300', 'text-slate-600');
+        toggleBtn.classList.add('bg-brand-600', 'text-white');
+        toggleBtn.innerText = '-ish';
+        resultWord.innerText = w.ish;
+        resultWord.className = 'px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xl sm:text-2xl font-extrabold text-emerald-700 shadow-sm';
+        meaningCard.classList.remove('opacity-40');
+        document.getElementById('builderExampleEn').innerText = `"${w.ishExEn}"`;
+        document.getElementById('builderExampleEs').innerText = `"${w.ishExEs}"`;
+      } else {
+        toggleBtn.classList.add('bg-slate-300', 'text-slate-600');
+        toggleBtn.classList.remove('bg-brand-600', 'text-white');
+        toggleBtn.innerText = 'sin -ish';
+        resultWord.innerText = w.base;
+        resultWord.className = 'px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xl sm:text-2xl font-extrabold text-slate-700 shadow-sm';
+        meaningCard.classList.add('opacity-40');
+        document.getElementById('builderExampleEn').innerText = `"${w.baseExEn}"`;
+        document.getElementById('builderExampleEs').innerText = `"${w.baseExEs}"`;
+      }
+
+      document.getElementById('builderBaseMeaning').innerText = w.baseMeaning;
+      document.getElementById('builderIshMeaning').innerText = w.ishMeaning;
+    }
+
+    function speakCurrentBuilder() {
+      const w = builderWords[currentBuilderIndex];
+      speakText(builderUseIsh ? w.ish : w.base);
+    }
+
+    // =========================================================
+    // RENDER SECTION 3: QUIZ
+    // =========================================================
+    function renderQuiz() {
+      const total = quizQuestions.length;
+      document.getElementById('quizTotal').innerText = total;
+      document.getElementById('quizScore').innerText = quizScore;
+      document.getElementById('headerScore').innerText = quizScore;
+
+      const pct = ((currentQuizIndex + 1) / total) * 100;
+      document.getElementById('quizProgressBar').style.width = `${pct}%`;
+
+      if (currentQuizIndex >= total) {
+        document.getElementById('quizContainer').classList.add('hidden');
+        document.getElementById('quizResult').classList.remove('hidden');
+        let msg = `Obtuviste ${quizScore} de ${total} respuestas correctas. `;
+        if (quizScore === total) msg += '¡Excelente trabajo! Dominas el uso de "-ish".';
+        else if (quizScore >= 4) msg += '¡Muy bien! Ya casi lo dominas por completo.';
+        else msg += 'Sigue repasando los módulos y vuelve a intentarlo.';
+        document.getElementById('quizFinalMessage').innerText = msg;
+        return;
+      }
+
+      document.getElementById('quizContainer').classList.remove('hidden');
+      document.getElementById('quizResult').classList.add('hidden');
+
+      const item = quizQuestions[currentQuizIndex];
+      quizAnswered = false;
+
+      document.getElementById('quizContainer').innerHTML = `
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Pregunta ${currentQuizIndex + 1} de ${total}</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-1 whitespace-pre-line">${item.q}</h3>
+        </div>
+
+        <div class="space-y-3 mb-5" id="quizOptions">
+          ${item.options.map((opt, idx) => `
+            <button onclick="answerQuiz(${idx})" id="opt-${idx}" class="w-full text-left p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-brand-50 hover:border-brand-300 font-medium text-slate-800 transition cursor-pointer">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="quizFeedback" class="hidden p-4 rounded-2xl text-sm mb-5"></div>
+
+        <div class="flex justify-end">
+          <button id="nextQuizBtn" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition cursor-pointer">
+            ${currentQuizIndex + 1 === total ? 'Ver resultado final' : 'Siguiente pregunta →'}
+          </button>
+        </div>
+      `;
+    }
+
+    function answerQuiz(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const item = quizQuestions[currentQuizIndex];
+      const isCorrect = selectedIdx === item.answer;
+      if (isCorrect) quizScore++;
+
+      document.getElementById('quizScore').innerText = quizScore;
+      document.getElementById('headerScore').innerText = quizScore;
+
+      item.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${idx}`);
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-brand-50', 'hover:border-brand-300', 'cursor-pointer');
+        if (idx === item.answer) {
+          btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-semibold text-emerald-900';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 font-semibold text-rose-900';
+        } else {
+          btn.className = 'w-full text-left p-4 rounded-2xl border border-slate-200 bg-slate-50 text-slate-400';
+        }
+      });
+
+      const fb = document.getElementById('quizFeedback');
+      fb.classList.remove('hidden');
+      fb.className = `p-4 rounded-2xl text-sm mb-5 fade-in ${
+        isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-amber-50 border border-amber-200 text-amber-900'
+      }`;
+      fb.innerHTML = `<strong>${isCorrect ? '¡Correcto!' : 'No exactamente.'}</strong> ${item.explanation}`;
+
+      document.getElementById('nextQuizBtn').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      currentQuizIndex++;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      renderQuiz();
+    }
+
+    // =========================================================
+    // DOWNLOAD SELF AS INDEX.HTML FOR GITHUB PAGES
+    // =========================================================
+    function downloadSelfHTML() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Descargando index.html listo para GitHub Pages');
+    }
+
+    // =========================================================
+    // INIT
+    // =========================================================
+    window.onload = function() {
+      renderModuleButtons();
+      renderModuleContent();
+      renderBuilderList();
+      renderBuilderCard();
+      renderQuiz();
+    };
+  </script>
+</body>
+</html>
